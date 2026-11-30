@@ -3,7 +3,8 @@ name: task-writer
 description: >
   Write lightweight, actionable task briefs for everyday or repository work.
   Use when asked to create a task, write a task brief, or turn an idea into
-  actionable work such as "make this into a task." Do not turn a request to
+  actionable work such as "make this into a task," or refine an existing task
+  as a reproducible execution record. Do not turn a request to
   perform the work directly into a task-writing exercise.
 ---
 
@@ -89,6 +90,16 @@ checks or perform the underlying work merely to populate this section.
 Before returning, check that the deliverables meet the goal, the checklist can
 produce and verify them, and assumptions and pending work remain distinguishable
 from known facts and completed work. Remove detail that does not help execution.
+
+## Reproducible execution records
+
+When refining a completed task, keep its original objective and record what someone needs to repeat the work or maintain the result. Apply the following only where the project depends on them.
+
+- Express consequential rules as observable outcomes. For calendar boundaries, give the fixture, timestamp and timezone on each side. For shared state, identify who can read or change which fields, when access changes, and what concurrent or repeated actions should produce.
+- Identify the tested revision and, for a packaged release, its toolchain, target and delivered artifact digest. Give the working directory, exact verification commands and expected result. Distinguish original release evidence from later rechecks or a fresh build.
+- For a data migration, link the migration, record the version transition and atomic operations, and explain how to back up, verify and restore compatible data and code. Link an existing runbook for operational steps.
+- For a demo, state its lifecycle, safe local sign-in procedure, expected fixture contents and how to reset only synthetic state. Point to the development sign-in instructions and omit secrets and private data. Identify prerequisites and evidence available only on the original machine.
+- Attribute evidence to the method used. Name automated tests and scripted browser runs, and distinguish hands-on observations or screenshots. Record meaningful gaps, follow-up work or the verified completion boundary. Keep ordinary task briefs short.
 
 ## Conditional example
 
