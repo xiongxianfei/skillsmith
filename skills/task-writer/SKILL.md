@@ -58,18 +58,15 @@ Leave a consequential open question visible until someone settles it.
 ## Choose the format
 
 Follow the user's or repository's template, including required headings.
-Otherwise, a short paragraph can carry the deliverable, constraints and
-completion check. Give each decision one home. Use headings when they make a
-longer handoff easier to use.
-
-For tracked work, use **Background** for why the work matters, **Input** for
-source material, **Output** for deliverables and acceptance criteria, **Rules**
-for constraints, and **Approach** for dependencies or an agreed method. Use a
-**Progress checklist** when actions need tracking and **Execution result** when
-recording the outcome. Where a template requires a result before work starts,
-mark it pending.
-
-For an everyday brief, see the [worked dinner example](references/everyday-example.md).
+When the format is open, a short paragraph can carry the deliverable,
+constraints and completion check, as in the [dinner example](references/everyday-example.md).
+For a longer handoff or a request for a template, use the
+[Markdown task brief](assets/task-brief.md). Keep the headings that help the reader.
+Include **Background** when prior events or decisions need explaining. Fold a
+sentence of context into **Outcome and purpose** when that suffices. Add a
+checklist when actions need tracking. Fill in the planned check while drafting
+and the observed result after execution. If a required field needs a status
+before work starts, mark it pending.
 
 ## Task filenames
 
@@ -91,12 +88,16 @@ existing directory and naming conventions first; otherwise use
 ## Record the result
 
 At handoff, start from the original acceptance criteria. Record how to repeat
-the decisive check and what actually happened. If the brief gives an input
-selection rule, identify the specific input used for this result. For a past
-run, check the choice against what was available then. A fresh run may select
-a newer input and give a different result. Refer back to setup already in
-the brief and record any consequential deviations. If
-someone else cannot access a required input or reproduce a check, say why.
+the decisive check and what actually happened. If the outcome depended on a
+particular input, identify it. Record any consequential deviations from the setup.
+
+When verifying a reported calculation, repeat it on the cited input.
+Separately check which input qualified under the selection rule at the time,
+if one applied. If a different input qualified, calculate its result too.
+Record both results even when the qualifying input yields the published figure.
+A fresh run may select a newer input. If a check cannot be completed or
+repeated, identify it and explain why.
+
 Mark tracked actions complete only when supported by evidence and identify any
 remaining work. Distinguish automated checks from hands-on observations, including
 whether a browser session was scripted.
