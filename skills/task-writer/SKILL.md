@@ -9,11 +9,9 @@ description: >
 
 # Task Writer
 
-Write the brief for the person who will do the work. Before returning it, try
-two questions: Could someone follow it exactly and produce an outcome the user
-would reject? Could it rule out an outcome the user would accept? Revise the
-clause responsible. Include the example in the brief only if it helps the reader
-make that decision.
+Write for someone who missed the discussion. Keep a detail when leaving it out
+could change what someone approves, how they carry out the work, or what they
+can verify afterward.
 
 ## Write the first draft
 
@@ -24,19 +22,17 @@ make that decision.
 - Use the request, prior decisions and accessible source materials. Ask one
   focused question if a missing decision changes what the user would accept.
   For a reversible choice, state a working assumption if it helps work proceed.
-  Leave tools and methods to the worker unless they are part of the request
-  or a real dependency.
+  Preserve whether a proposed method is required, preferred, or simply one
+  option. Leave other choices with the worker.
 - For a rule with competing interpretations, give the smallest case that
   distinguishes them. Specify the actor and expected result. If a boundary
   changes access or behavior, show what happens on each side. For an
   investigation, define the question and evidence needed for a decision while
   leaving the diagnosis open. If the worker needs a check to make a decision,
   include its result in the deliverable only when the recipient needs it.
-- Give someone who missed the conversation a starting point they can use.
-  Link the input. Identify the version or snapshot if using a different one
-  could change the result.
-  Keep a setup step or decision if omitting it would change the outcome or
-  prevent someone from checking it. Link an existing procedure when it suffices.
+- Give the worker a usable starting point. Link the input or existing procedure.
+  If the outcome depends on a particular version, identify it. For recurring
+  work with changing inputs, say how to select the right one for each run.
   For repository work, read local instructions and templates first. Use paths
   relative to the saved task and distinguish existing files from planned outputs.
 - Prefer one task unless the outcomes are independent. Keep agreed limits on
@@ -46,6 +42,17 @@ make that decision.
   only when requested and permitted. If asked to show the task first, show the
   draft before writing files or implementing it. Creating a task alone does not
   authorize executing the underlying work; honor any separate execution request.
+
+## Review and revise
+
+Could someone follow the brief exactly and produce an outcome the requester
+would reject? Could it rule out one they would accept? Revise the wording
+that caused the mismatch.
+
+When the requester, a reviewer, or the person doing the work supplies a method
+or explains a decision, update the part of the task it affects. Keep their
+reason alongside the instruction if it helps someone apply or revisit it.
+Leave a consequential open question visible until someone settles it.
 
 ## Choose the format
 
@@ -83,9 +90,12 @@ existing directory and naming conventions first; otherwise use
 ## Record the result
 
 At handoff, start from the original acceptance criteria. Record how to repeat
-the decisive check and what actually happened. Point back to the brief for
-inputs and setup, noting any changes that affected the result. If someone else
-cannot access a required input or reproduce a check, say which one and why.
+the decisive check and what actually happened. If the brief gives an input
+selection rule, identify the specific input used for this result. For a past
+run, check the choice against what was available then. A fresh run may select
+a newer input and give a different result. Refer back to setup already in
+the brief and record any consequential deviations. If
+someone else cannot access a required input or reproduce a check, say why.
 Mark tracked actions complete only when supported by evidence and identify any
 remaining work. Distinguish automated checks from hands-on observations, including
 whether a browser session was scripted.
