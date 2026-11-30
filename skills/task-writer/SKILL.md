@@ -1,38 +1,75 @@
 ---
 name: task-writer
 description: >
-  Write lightweight, actionable task briefs for everyday or repository work.
-  Use when asked to create a task, write a task brief, or turn an idea into
-  actionable work such as "make this into a task." Do not turn a request to
-  perform the work directly into a task-writing exercise.
+  Write and revise task briefs that explain the intended outcome, why it
+  matters, which principles guide decisions, and how to carry out the work
+  and verify the result.
 ---
 
 # Task Writer
 
-Produce a task that is clear enough to start and specific enough to finish.
-Treat “20% effort, 80% result” as a simplicity principle, not a measured promise:
-keep essential constraints and verification, and omit process that does not
-help someone do the work.
+Write for someone who missed the discussion. Keep a detail when leaving it out
+could change what someone approves, how they carry out the work, or what they
+can verify afterward.
 
-## Write the task
+## Write the first draft
 
-- Use the request and available context. When the goal is clear, draft directly.
-  Ask only when a missing fact materially changes the outcome, scope, or ability
-  to proceed; ask the smallest useful question, not a planning questionnaire.
-  State reasonable assumptions and keep consequential unknowns visible.
-- Prefer one useful task. Split only when there are independent outcomes.
-  Add detail only where it affects execution or verification; avoid speculative
-  requirements, workshops, or extra artifacts.
-- For repository work, read available local instructions, the task template,
-  and existing numbering before choosing a format or destination. Follow those
-  conventions instead of the default below; preserve existing records and edits.
-- For file inputs and outputs, display repository-relative paths and link existing
-  files relative to the saved task's location.
-- Never invent deadlines, owners, sources, approvals, facts, or completed work.
+- Name the deliverable, who will use it, and how they can tell it is complete.
+  When the purpose is known, say what the result will help that person do or
+  decide. Preserve exact quantities, units, inclusive or exclusive limits,
+  exceptions, which rule takes precedence, and who may act when these affect
+  the outcome.
+- Use the request, prior decisions and accessible source materials. Ask one
+  focused question if a missing decision changes what the user would accept.
+  For a reversible choice, state a working assumption if it helps work proceed.
+  If a principle guides the work, explain which choice it settles and why.
+  For the approach, distinguish required steps from preferences and
+  suggestions. Leave other choices with the worker.
+- For a rule with competing interpretations, give the smallest case that
+  distinguishes them. Specify the actor and expected result. If a boundary
+  changes access or behavior, show what happens on each side. For an
+  investigation, define the question and evidence needed for a decision while
+  leaving the diagnosis open. If the worker needs a check to make a decision,
+  include its result in the deliverable only when the recipient needs it.
+- Give the worker a usable starting point. Link the input or existing procedure.
+  If the outcome depends on a particular version, identify it. For recurring
+  work with changing inputs, say how to select the right one for each run.
+  For repository work, read local instructions and templates first. Use paths
+  relative to the saved task and distinguish existing files from planned outputs.
+- Prefer one task unless the outcomes are independent. Keep agreed limits on
+  actions such as publishing or deployment visible. Never invent deadlines,
+  owners, sources, approvals, or completed checks.
 - Return Markdown in chat by default, in the user's requested language. Save
   only when requested and permitted. If asked to show the task first, show the
   draft before writing files or implementing it. Creating a task alone does not
   authorize executing the underlying work; honor any separate execution request.
+
+## Review and revise
+
+Could someone follow the brief exactly and produce an outcome the requester
+would reject? Could it rule out one they would accept? Revise the wording
+that caused the mismatch.
+
+When the requester, a reviewer, or the person doing the work supplies a method
+or explains a decision, update the part of the task it affects. Keep their
+reason alongside the instruction if it helps someone apply or revisit it.
+Leave a consequential open question visible until someone settles it.
+
+## Choose the format
+
+Follow the user's or repository's template, including required headings.
+Otherwise, a short paragraph can carry the deliverable, constraints and
+completion check. Give each decision one home. Use headings when they make a
+longer handoff easier to use.
+
+For tracked work, use **Background** for why the work matters, **Input** for
+source material, **Output** for deliverables and acceptance criteria, **Rules**
+for constraints, and **Approach** for dependencies or an agreed method. Use a
+**Progress checklist** when actions need tracking and **Execution result** when
+recording the outcome. Where a template requires a result before work starts,
+mark it pending.
+
+For an everyday brief, see the [worked dinner example](references/everyday-example.md).
 
 ## Task filenames
 
@@ -51,49 +88,29 @@ existing directory and naming conventions first; otherwise use
   never overwrite another task. If the destination cannot be inspected, label the
   proposed number provisional. Create `tasks/` only when saving is authorized.
 
-## Default format
+## Record the result
 
-Use a concrete action and intended outcome as the title, followed by these seven
-sections in order. Each may be brief; do not pad small tasks to fill the format.
+At handoff, start from the original acceptance criteria. Record how to repeat
+the decisive check and what actually happened. If the brief gives an input
+selection rule, identify the specific input used for this result. For a past
+run, check the choice against what was available then. A fresh run may select
+a newer input and give a different result. Refer back to setup already in
+the brief and record any consequential deviations. If
+someone else cannot access a required input or reproduce a check, say why.
+Mark tracked actions complete only when supported by evidence and identify any
+remaining work. Distinguish automated checks from hands-on observations, including
+whether a browser session was scripted.
 
-- **Background:** the originating request, problem, and intended benefit, with
-  enough context to understand the task independently.
-- **Input:** specific materials the reader can use directly: linked files or
-  document sections, direct source URLs, pasted text, or supplied data, each with
-  its purpose. Include short essential facts inline. State missing or inaccessible
-  inputs and whether they block progress; avoid vague references such as
-  “relevant documentation.”
-- **Output:** concrete deliverables and observable acceptance criteria. For file
-  work, specify **create, modify, or delete**, the exact path, and intended change.
-  Label new paths as planned; for other work, name the result without inventing files.
-- **Rules:** relevant constraints, exclusions, and behavior to preserve. Link
-  shared rules rather than repeating them. If there are no additional constraints,
-  say so briefly instead of inventing requirements.
-- **Approach:** the intended method, important decisions, dependencies, and how
-  the result will be verified. Keep actual changes and deviations in Execution
-  result; use the checklist to track actions rather than repeat the explanation.
-- **Progress checklist:** a few observable actions with `- [ ]` boxes, including
-  an appropriate check of the result. Annotate blockers with what is needed next.
-- **Execution result:** actual changes, linked deliverables when available,
-  verification evidence, deviations, failures, justified skips, and remaining work.
+Add operational details when someone will need them to reproduce or maintain
+the result:
 
-## Lifecycle
-
-Before execution, keep actions unchecked and Execution result as “Pending
-execution and verification.” During execution, update only actions supported by
-completion evidence and annotate blockers. At completion or handoff, record actual
-results and outstanding work; leave unfinished actions unchecked. Claim completion
-only when the acceptance criteria are met and results are recorded. Do not invent
-checks or perform the underlying work merely to populate this section.
-
-Before returning, check that the deliverables meet the goal, the checklist can
-produce and verify them, and assumptions and pending work remain distinguishable
-from known facts and completed work. Remove detail that does not help execution.
-
-## Conditional example
-
-For everyday tasks with non-file deliverables, or an explicit request for the
-worked everyday example, read [the everyday example](references/everyday-example.md).
-Otherwise, use the core instructions and applicable local template without loading
-that reference. The example illustrates the format; its meal constraints do not
-apply to other tasks.
+- **Release.** Identify the tested revision, toolchain, target and artifact
+  digest. Give the working directory, verification command and expected result.
+  Label later rechecks separately from the original release evidence.
+- **Migration.** Link the migration and runbook. Identify the version change,
+  which operations succeed or roll back together, and how to restore and
+  verify a matching backup and binary.
+- **Demo.** Give the access procedure, expected sample contents, how to reset
+  synthetic data and whether the demo is running. Identify prerequisites or
+  evidence available only on the original machine. Omit credentials and
+  private data.
