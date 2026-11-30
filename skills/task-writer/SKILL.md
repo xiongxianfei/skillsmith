@@ -12,17 +12,25 @@ Write for someone who missed the discussion. Keep a detail when leaving it out
 could change what someone approves, how they carry out the work, or what they
 can verify afterward.
 
-## Write the task before executing it
+## Workflow
 
-For upcoming work, read enough context to draft the task. Show the complete
-brief in chat in the user's language. If the user asks to save a draft, save
-it with execution pending. End the turn for review unless the user explicitly
-asks to proceed immediately after seeing the brief.
+1. **Draft.** Read the request, prior decisions and source materials. Ask a
+   focused question if a missing decision would change what the user accepts.
+   Write the complete brief using the [applicable format](#choose-the-format).
+2. **Show and review.** Present the full brief in chat in the user's language.
+   If the user requests changes, show the complete revised brief. If they ask
+   to save a draft, save it with execution pending. End the turn for review
+   unless they explicitly asked to proceed immediately after seeing the brief.
+3. **Save and execute.** Once the user authorizes execution, save the reviewed
+   brief at the [task file location](#task-filenames), updating any existing
+   draft in place. Confirm the file exists before the first implementation
+   action, then carry out the task.
+4. **Verify and record.** Run the checks agreed in the brief. Update the same
+   task file with [what happened](#record-the-result), including consequential
+   deviations, checks still pending, and unresolved work.
 
-On approval to execute, save the approved brief and confirm it exists before
-the first implementation edit or other action that carries out the task.
-If a draft file already exists, update it in place. Record the eventual result
-in the same file.
+For work already completed, start from the existing brief and evidence at
+step 4.
 
 ## Write the first draft
 
@@ -31,9 +39,7 @@ in the same file.
   decide. Preserve exact quantities, units, inclusive or exclusive limits,
   exceptions, which rule takes precedence, and who may act when these affect
   the outcome.
-- Use the request, prior decisions and accessible source materials. Ask one
-  focused question if a missing decision changes what the user would accept.
-  For a reversible choice, state a working assumption if it helps work proceed.
+- For a reversible choice, state a working assumption if it helps work proceed.
   If a principle guides the work, explain which choice it settles and why.
   For the approach, distinguish required steps from preferences and
   suggestions. Leave other choices with the worker.
