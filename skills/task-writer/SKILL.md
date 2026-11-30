@@ -12,6 +12,18 @@ Write for someone who missed the discussion. Keep a detail when leaving it out
 could change what someone approves, how they carry out the work, or what they
 can verify afterward.
 
+## Write the task before executing it
+
+For upcoming work, read enough context to write the brief. State the outcome,
+the decisions that affect it, and the check that will show it is complete.
+Deliver the brief in the user's language before taking the first action that
+implements it. Use Markdown in chat by default. If the user asks for a file,
+save it at the requested location and confirm it exists before starting work.
+
+If the user asks only for a task, finish with the brief. If they ask for both
+the task and its execution, proceed from the delivered brief. If they ask to
+see the draft first, show it and wait for their review.
+
 ## Write the first draft
 
 - Name the deliverable, who will use it, and how they can tell it is complete.
@@ -39,10 +51,6 @@ can verify afterward.
 - Prefer one task unless the outcomes are independent. Keep agreed limits on
   actions such as publishing or deployment visible. Never invent deadlines,
   owners, sources, approvals, or completed checks.
-- Return Markdown in chat by default, in the user's requested language. Save
-  only when requested and permitted. If asked to show the task first, show the
-  draft before writing files or implementing it. Creating a task alone does not
-  authorize executing the underlying work; honor any separate execution request.
 
 ## Review and revise
 
@@ -53,7 +61,9 @@ that caused the mismatch.
 When the requester, a reviewer, or the person doing the work supplies a method
 or explains a decision, update the part of the task it affects. Keep their
 reason alongside the instruction if it helps someone apply or revisit it.
-Leave a consequential open question visible until someone settles it.
+If an acceptance criterion changes during execution, record what changed and
+why so the original expectation stays visible. Leave a consequential open
+question visible until someone settles it.
 
 ## Choose the format
 

@@ -1,6 +1,7 @@
 # Feature example — Export filtered history to CSV
 
-**Request.** “Add an Export CSV button so I can download what I’m viewing.”
+**Request.** “Save a task for an Export CSV button, then implement it so I
+can download what I’m viewing.”
 
 **Review.** The history page shows 20 records at a time. The writer asks,
 “If June has 23 matching records and you click Export on page two, which
@@ -8,7 +9,7 @@ records should the file contain?” The requester replies, “All 23. I need
 the whole month to reconcile it in a spreadsheet. Keep the order and columns
 I see on screen, and keep the column headers even for an empty month.”
 
-## Reviewed task
+## Task saved before implementation
 
 **Outcome and purpose.** Add **Export CSV** to the history page so a user can
 reconcile a filtered period in a spreadsheet. Export every matching record
@@ -35,7 +36,9 @@ different account.
   are absent.
 - Filter to April and export. Expect the same header and zero data rows.
 
-## Illustrative handoff
+**Execution result at drafting.** Pending implementation and verification.
+
+## Illustrative handoff after verification
 
 > Exporting from page two initially returned only the last three entries.
 > I moved the export to the query before pagination and repeated the June
