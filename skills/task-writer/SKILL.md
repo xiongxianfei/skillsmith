@@ -68,6 +68,9 @@ checklist when actions need tracking. Fill in the planned check while drafting
 and the observed result after execution. If a required field needs a status
 before work starts, mark it pending.
 
+For a worked feature task, see how a [CSV export request](references/feature-example.md)
+changes during review and what the executor records at handoff.
+
 ## Task filenames
 
 For repository task drafts, suggest a filename without creating a file. Follow
