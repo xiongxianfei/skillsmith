@@ -14,15 +14,15 @@ can verify afterward.
 
 ## Write the task before executing it
 
-For upcoming work, read enough context to write the brief. State the outcome,
-the decisions that affect it, and the check that will show it is complete.
-Deliver the brief in the user's language before taking the first action that
-implements it. Use Markdown in chat by default. If the user asks for a file,
-save it at the requested location and confirm it exists before starting work.
+For upcoming work, read enough context to draft the task. Show the complete
+brief in chat in the user's language. If the user asks to save a draft, save
+it with execution pending. End the turn for review unless the user explicitly
+asks to proceed immediately after seeing the brief.
 
-If the user asks only for a task, finish with the brief. If they ask for both
-the task and its execution, proceed from the delivered brief. If they ask to
-see the draft first, show it and wait for their review.
+On approval to execute, save the approved brief and confirm it exists before
+the first implementation edit or other action that carries out the task.
+If a draft file already exists, update it in place. Record the eventual result
+in the same file.
 
 ## Write the first draft
 
@@ -67,24 +67,26 @@ question visible until someone settles it.
 
 ## Choose the format
 
-Follow the user's or repository's template, including required headings.
-When the format is open, a short paragraph can carry the deliverable,
-constraints and completion check, as in the [dinner example](references/everyday-example.md).
-For a longer handoff or a request for a template, use the
-[Markdown task brief](assets/task-brief.md). Keep the headings that help the reader.
-Include **Background** when prior events or decisions need explaining. Fold a
-sentence of context into **Outcome and purpose** when that suffices. Add a
-checklist when actions need tracking. Fill in the planned check while drafting
-and the observed result after execution. If a required field needs a status
-before work starts, mark it pending.
+Use the [Markdown task brief](assets/task-brief.md) by default, including for
+small tasks. Follow an explicit format request or a required repository template.
+The [dinner example](references/everyday-example.md) illustrates a request
+for a single paragraph.
+
+Start the standard brief with **Background**. Describe the current behavior,
+problem, or prior decision that prompted the task. One factual sentence can
+suffice. Follow with **Outcome and purpose**, **Inputs and decisions**,
+**Approach**, and **Verification and result**, in that order. Include the
+planned check when drafting. If a result field needs a status at that point,
+mark it pending. Record the observed result after running the check. Add a
+checklist only when actions need tracking.
 
 For a worked feature task, see how a [CSV export request](references/feature-example.md)
 changes during review and what the executor records at handoff.
 
 ## Task filenames
 
-For repository task drafts, suggest a filename without creating a file. Follow
-existing directory and naming conventions first; otherwise use
+When saving a brief, use the requested path or the owning project's task
+directory and naming convention. By default, save at the project root under
 `tasks/NNN-YYYYMMDD-short-name.md`, for example
 `tasks/001-20261114-task-naming.md`.
 
@@ -92,11 +94,10 @@ existing directory and naming conventions first; otherwise use
   starting at `001`, padded to at least three digits. Do not reset numbering by date.
 - Use the task creation date as `YYYYMMDD` and a short lowercase, hyphenated name,
   usually two to four words. The date is not a deadline.
-- Preserve existing task filenames when updating content or status. Do not rename
-  old tasks merely to adopt this convention.
-- Before an authorized save, inspect the destination and recheck filename availability;
-  never overwrite another task. If the destination cannot be inspected, label the
-  proposed number provisional. Create `tasks/` only when saving is authorized.
+- Keep the filename when revising a draft or recording the outcome.
+- Inspect the destination before saving. For a new task, recheck filename
+  availability so another task is preserved. If the destination cannot be
+  inspected, identify the problem and treat the proposed number as provisional.
 
 ## Record the result
 

@@ -1,13 +1,13 @@
 # [Action and intended outcome]
 
+## Background
+
+[What current behavior, problem, or prior decision prompted this task?]
+
 ## Outcome and purpose
 
 Produce [deliverable] for [who will use it] so they can [decision or action].
 The task is complete when [observable acceptance criteria].
-
-## Background (optional)
-
-[Prior events or decisions the reader needs to understand this task.]
 
 ## Inputs and decisions
 
