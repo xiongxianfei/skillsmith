@@ -32,9 +32,13 @@ make that decision.
   investigation, define the question and evidence needed for a decision while
   leaving the diagnosis open. If the worker needs a check to make a decision,
   include its result in the deliverable only when the recipient needs it.
-- Link inputs the worker needs and say what to use them for. For repository
-  work, read local instructions and templates first. Use paths relative to the
-  saved task and distinguish existing files from planned outputs.
+- Give someone who missed the conversation a starting point they can use.
+  Link the input. Identify the version or snapshot if using a different one
+  could change the result.
+  Keep a setup step or decision if omitting it would change the outcome or
+  prevent someone from checking it. Link an existing procedure when it suffices.
+  For repository work, read local instructions and templates first. Use paths
+  relative to the saved task and distinguish existing files from planned outputs.
 - Prefer one task unless the outcomes are independent. Keep agreed limits on
   actions such as publishing or deployment visible. Never invent deadlines,
   owners, sources, approvals, or completed checks.
@@ -78,10 +82,13 @@ existing directory and naming conventions first; otherwise use
 
 ## Record the result
 
-On completion or handoff, return to the original acceptance criteria. Record
-what was observed, what remains open and how the reader can check the result.
-Mark tracked actions complete only when supported by evidence. Distinguish
-automated checks, scripted browser runs and hands-on observations.
+At handoff, start from the original acceptance criteria. Record how to repeat
+the decisive check and what actually happened. Point back to the brief for
+inputs and setup, noting any changes that affected the result. If someone else
+cannot access a required input or reproduce a check, say which one and why.
+Mark tracked actions complete only when supported by evidence and identify any
+remaining work. Distinguish automated checks from hands-on observations, including
+whether a browser session was scripted.
 
 Add operational details when someone will need them to reproduce or maintain
 the result:
