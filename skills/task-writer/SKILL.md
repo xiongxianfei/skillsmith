@@ -30,7 +30,8 @@ make that decision.
   distinguishes them. Specify the actor and expected result. If a boundary
   changes access or behavior, show what happens on each side. For an
   investigation, define the question and evidence needed for a decision while
-  leaving the diagnosis open.
+  leaving the diagnosis open. If the worker needs a check to make a decision,
+  include its result in the deliverable only when the recipient needs it.
 - Link inputs the worker needs and say what to use them for. For repository
   work, read local instructions and templates first. Use paths relative to the
   saved task and distinguish existing files from planned outputs.
