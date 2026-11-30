@@ -1,10 +1,9 @@
 ---
 name: task-writer
 description: >
-  Write actionable task briefs with acceptance criteria for everyday or
-  repository work, or refine an existing task into a reproducible execution
-  record. Use when asked to write or revise a task brief. A request to perform
-  the work directly calls for execution.
+  Write and revise task briefs that explain the intended outcome, why it
+  matters, which principles guide decisions, and how to carry out the work
+  and verify the result.
 ---
 
 # Task Writer
@@ -15,15 +14,17 @@ can verify afterward.
 
 ## Write the first draft
 
-- Name the deliverable, who will use it, and how the reader can tell it is
-  complete. Preserve exact quantities, units, inclusive or exclusive limits,
+- Name the deliverable, who will use it, and how they can tell it is complete.
+  When the purpose is known, say what the result will help that person do or
+  decide. Preserve exact quantities, units, inclusive or exclusive limits,
   exceptions, which rule takes precedence, and who may act when these affect
   the outcome.
 - Use the request, prior decisions and accessible source materials. Ask one
   focused question if a missing decision changes what the user would accept.
   For a reversible choice, state a working assumption if it helps work proceed.
-  Preserve whether a proposed method is required, preferred, or simply one
-  option. Leave other choices with the worker.
+  If a principle guides the work, explain which choice it settles and why.
+  For the approach, distinguish required steps from preferences and
+  suggestions. Leave other choices with the worker.
 - For a rule with competing interpretations, give the smallest case that
   distinguishes them. Specify the actor and expected result. If a boundary
   changes access or behavior, show what happens on each side. For an
