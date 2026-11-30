@@ -11,7 +11,7 @@ Skillsmith is a collection of AI skills for writing, learning, travel, productiv
 |-------|---------------|-------------|
 | [start-of-work](skills/start-of-work/SKILL.md) | `/start-of-work` | Clarify goals and unknowns, compare approaches, and plan a concrete first action before starting work |
 | [brainstorm](skills/brainstorm/SKILL.md) | `/brainstorm` | Explore diverse approaches using complementary creativity methods; compare or recommend only when requested |
-| [task-writer](skills/task-writer/SKILL.md) | `/task-writer` | Seven-section task briefs with readable inputs, concrete outputs, an approach, progress tracking and execution results; follows existing repository templates |
+| [task-writer](skills/task-writer/SKILL.md) | `/task-writer` | Task briefs with acceptance criteria from the first draft, repository template support, and verifiable completion records |
 | [blog-publisher](skills/blog-publisher/SKILL.md) | `/blog-publisher` | Evidence-grounded posts for existing Git-backed blogs, with explicit drafts, authorized publication, repository-aware validation and live verification |
 | [purchase-comparison](skills/purchase-comparison/SKILL.md) | `/purchase-comparison` | Personalized purchase frameworks with suggested importance weights and option suitability scores, adjustable preferences, optional evidence-based product comparison and conditional spreadsheets |
 | [trip-expense-tracker](skills/trip-expense-tracker/SKILL.md) | `/trip-expense-tracker` | Multi-currency trip expense workbooks with separate cash and card costs, exchange fees, reimbursements and configurable base-currency summaries |
