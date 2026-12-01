@@ -12,6 +12,26 @@ Write for someone who missed the discussion. Keep a detail when leaving it out
 could change what someone approves, how they carry out the work, or what they
 can verify afterward.
 
+## Workflow
+
+1. **Draft.** Read the request, prior decisions and source materials. Ask a
+   focused question if a missing decision would change what the user accepts.
+   Write the complete brief using the [applicable format](#choose-the-format).
+2. **Show and review.** Present the full brief in chat in the user's language.
+   If the user requests changes, show the complete revised brief. If they ask
+   to save a draft, save it with execution pending. End the turn for review
+   unless they explicitly asked to proceed immediately after seeing the brief.
+3. **Save and execute.** Once the user authorizes execution, save the reviewed
+   brief at the [task file location](#task-filenames), updating any existing
+   draft in place. Confirm the file exists before the first implementation
+   action, then carry out the task.
+4. **Verify and record.** Run the checks agreed in the brief. Update the same
+   task file with [what happened](#record-the-result), including consequential
+   deviations, checks still pending, and unresolved work.
+
+For work already completed, start from the existing brief and evidence at
+step 4.
+
 ## Write the first draft
 
 - Name the deliverable, who will use it, and how they can tell it is complete.
@@ -19,9 +39,7 @@ can verify afterward.
   decide. Preserve exact quantities, units, inclusive or exclusive limits,
   exceptions, which rule takes precedence, and who may act when these affect
   the outcome.
-- Use the request, prior decisions and accessible source materials. Ask one
-  focused question if a missing decision changes what the user would accept.
-  For a reversible choice, state a working assumption if it helps work proceed.
+- For a reversible choice, state a working assumption if it helps work proceed.
   If a principle guides the work, explain which choice it settles and why.
   For the approach, distinguish required steps from preferences and
   suggestions. Leave other choices with the worker.
@@ -39,10 +57,6 @@ can verify afterward.
 - Prefer one task unless the outcomes are independent. Keep agreed limits on
   actions such as publishing or deployment visible. Never invent deadlines,
   owners, sources, approvals, or completed checks.
-- Return Markdown in chat by default, in the user's requested language. Save
-  only when requested and permitted. If asked to show the task first, show the
-  draft before writing files or implementing it. Creating a task alone does not
-  authorize executing the underlying work; honor any separate execution request.
 
 ## Review and revise
 
@@ -53,28 +67,32 @@ that caused the mismatch.
 When the requester, a reviewer, or the person doing the work supplies a method
 or explains a decision, update the part of the task it affects. Keep their
 reason alongside the instruction if it helps someone apply or revisit it.
-Leave a consequential open question visible until someone settles it.
+If an acceptance criterion changes during execution, record what changed and
+why so the original expectation stays visible. Leave a consequential open
+question visible until someone settles it.
 
 ## Choose the format
 
-Follow the user's or repository's template, including required headings.
-Otherwise, a short paragraph can carry the deliverable, constraints and
-completion check. Give each decision one home. Use headings when they make a
-longer handoff easier to use.
+Use the [Markdown task brief](assets/task-brief.md) by default, including for
+small tasks. Follow an explicit format request or a required repository template.
+The [dinner example](references/everyday-example.md) illustrates a request
+for a single paragraph.
 
-For tracked work, use **Background** for why the work matters, **Input** for
-source material, **Output** for deliverables and acceptance criteria, **Rules**
-for constraints, and **Approach** for dependencies or an agreed method. Use a
-**Progress checklist** when actions need tracking and **Execution result** when
-recording the outcome. Where a template requires a result before work starts,
-mark it pending.
+Start the standard brief with **Background**. Describe the current behavior,
+problem, or prior decision that prompted the task. One factual sentence can
+suffice. Follow with **Outcome and purpose**, **Inputs and decisions**,
+**Approach**, and **Verification and result**, in that order. Include the
+planned check when drafting. If a result field needs a status at that point,
+mark it pending. Record the observed result after running the check. Add a
+checklist only when actions need tracking.
 
-For an everyday brief, see the [worked dinner example](references/everyday-example.md).
+For a worked feature task, see how a [CSV export request](references/feature-example.md)
+changes during review and what the executor records at handoff.
 
 ## Task filenames
 
-For repository task drafts, suggest a filename without creating a file. Follow
-existing directory and naming conventions first; otherwise use
+When saving a brief, use the requested path or the owning project's task
+directory and naming convention. By default, save at the project root under
 `tasks/NNN-YYYYMMDD-short-name.md`, for example
 `tasks/001-20261114-task-naming.md`.
 
@@ -82,21 +100,24 @@ existing directory and naming conventions first; otherwise use
   starting at `001`, padded to at least three digits. Do not reset numbering by date.
 - Use the task creation date as `YYYYMMDD` and a short lowercase, hyphenated name,
   usually two to four words. The date is not a deadline.
-- Preserve existing task filenames when updating content or status. Do not rename
-  old tasks merely to adopt this convention.
-- Before an authorized save, inspect the destination and recheck filename availability;
-  never overwrite another task. If the destination cannot be inspected, label the
-  proposed number provisional. Create `tasks/` only when saving is authorized.
+- Keep the filename when revising a draft or recording the outcome.
+- Inspect the destination before saving. For a new task, recheck filename
+  availability so another task is preserved. If the destination cannot be
+  inspected, identify the problem and treat the proposed number as provisional.
 
 ## Record the result
 
 At handoff, start from the original acceptance criteria. Record how to repeat
-the decisive check and what actually happened. If the brief gives an input
-selection rule, identify the specific input used for this result. For a past
-run, check the choice against what was available then. A fresh run may select
-a newer input and give a different result. Refer back to setup already in
-the brief and record any consequential deviations. If
-someone else cannot access a required input or reproduce a check, say why.
+the decisive check and what actually happened. If the outcome depended on a
+particular input, identify it. Record any consequential deviations from the setup.
+
+When verifying a reported calculation, repeat it on the cited input.
+Separately check which input qualified under the selection rule at the time,
+if one applied. If a different input qualified, calculate its result too.
+Record both results even when the qualifying input yields the published figure.
+A fresh run may select a newer input. If a check cannot be completed or
+repeated, identify it and explain why.
+
 Mark tracked actions complete only when supported by evidence and identify any
 remaining work. Distinguish automated checks from hands-on observations, including
 whether a browser session was scripted.
