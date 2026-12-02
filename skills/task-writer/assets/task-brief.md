@@ -1,26 +1,27 @@
 # [Action and intended outcome]
 
-## Background
+## Motivation
 
-[What current behavior, problem, or prior decision prompted this task?]
+[What prompted this task, and why does it matter to the people affected?]
 
-## Outcome and purpose
-
-Produce [deliverable] for [who will use it] so they can [decision or action].
-The task is complete when [observable acceptance criteria].
-
-## Inputs and decisions
+## Inputs
 
 Start from [source, file, or existing procedure].
-Use [rule or constraint] because [reason it matters].
-[Open question, if its answer could change the outcome.]
+Honor [constraint or prior decision] because [reason it matters].
+[Assumption or open question, if it could change the outcome.]
+
+## Output
+
+Produce [deliverable or recommendation] for [who will use it] so they can
+[take an action or make a decision]. Include [observable behavior or scope
+the recipient needs].
 
 ## Approach
 
 [Agreed method or first useful step. Identify any required steps and leave
 suggested methods recognizable as options.]
 
-## Verification and result
+## Verification
 
 **Planned check** — [How to check the outcome and what to expect.]
 

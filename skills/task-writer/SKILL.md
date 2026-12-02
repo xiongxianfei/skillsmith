@@ -78,13 +78,22 @@ small tasks. Follow an explicit format request or a required repository template
 The [dinner example](references/everyday-example.md) illustrates a request
 for a single paragraph.
 
-Start the standard brief with **Background**. Describe the current behavior,
-problem, or prior decision that prompted the task. One factual sentence can
-suffice. Follow with **Outcome and purpose**, **Inputs and decisions**,
-**Approach**, and **Verification and result**, in that order. Include the
-planned check when drafting. If a result field needs a status at that point,
-mark it pending. Record the observed result after running the check. Add a
-checklist only when actions need tracking.
+Use these five sections in order:
+
+1. **Motivation** — Give the background needed to understand why this work
+   matters and to whom. One sentence can suffice.
+2. **Inputs** — Identify the source material, constraints and prior decisions
+   the worker starts with. Mark consequential assumptions and open questions.
+3. **Output** — Name what the worker will deliver, who will use it and what
+   it must enable. If the task asks the worker to make a decision or give a
+   recommendation, that is an output.
+4. **Approach** — Describe the required steps and where the worker can choose
+   the method.
+5. **Verification** — Give the planned checks and expected results. Mark any
+   unrun checks pending if a status is needed. At handoff, record what the
+   checks showed, any deviations and what remains unresolved.
+
+Add a checklist only when actions need tracking.
 
 For a worked feature task, see how a [CSV export request](references/feature-example.md)
 changes during review and what the executor records at handoff.
