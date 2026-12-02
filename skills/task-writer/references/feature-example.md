@@ -1,22 +1,15 @@
 # Export filtered history to CSV
 
-## Background
+## Motivation
 
 The history page shows 20 records at a time. The requester asked for a button
 to “download what I’m viewing.” When asked what should happen on page two,
 they explained that they reconcile a full month in a spreadsheet.
 
-## Outcome and purpose
-
-Add **Export CSV** to the history page so the requester can reconcile a
-filtered period in one download. If 23 records match and the user clicks
-Export on page two, the file must contain all 23 matching rows in display order.
-
-## Inputs and decisions
+## Inputs
 
 Use the existing history view and its query in this fictional application.
-The signed-in user may export only the records they can read. Keep the screen’s
-Date, Partner, and Note columns, including the headers when no records match.
+The signed-in user may export only the records they can read.
 
 ### History view and query
 
@@ -26,13 +19,20 @@ def history_page(viewer, filters, sort, page):
     return render_history(rows.page(page, size=20), columns=["Date", "Partner", "Note"])
 ```
 
+## Output
+
+Add **Export CSV** to the history page so the requester can download the full
+filtered period. If 23 records match and the user clicks Export on page two,
+the file must contain all 23 matching rows in display order. Keep the screen’s
+Date, Partner, and Note columns, including the headers when no records match.
+
 ## Approach
 
 Use the same access-scoped, filtered and sorted query for the download.
 Apply pagination only when rendering the page. The executor can choose the
 CSV library.
 
-## Verification and result
+## Verification
 
 **Planned check.** Give the test account one visible entry per day from
 June 1 through June 23, 2026. The June 22 note reads `Coffee, then a walk`.
