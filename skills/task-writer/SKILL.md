@@ -14,8 +14,10 @@ can verify afterward.
 
 ## Workflow
 
-1. **Draft.** Read the request, prior decisions and source materials. Ask a
-   focused question if a missing decision would change what the user accepts.
+1. **Draft.** Read the request, prior decisions and source materials. If a
+   missing decision would change what the user accepts, ask a focused question.
+   If two interpretations fit, frame that question around a case where their
+   results differ.
    Write the complete brief using the [applicable format](#choose-the-format).
 2. **Show and review.** Present the full brief in chat in the user's language.
    If the user requests changes, show the complete revised brief. If they ask
@@ -34,9 +36,11 @@ step 4.
 
 ## Write the first draft
 
-- Name the deliverable, who will use it, and how they can tell it is complete.
-  When the purpose is known, say what the result will help that person do or
-  decide. Preserve exact quantities, units, inclusive or exclusive limits,
+- In the brief, restate in your own words what the user wants to be able to do
+  or decide. Explain what problem prompted the request when the request or
+  prior discussion makes it clear. Name the deliverable, who will use it, and
+  how they can tell it meets their goal.
+- Preserve exact quantities, units, inclusive or exclusive limits,
   exceptions, which rule takes precedence, and who may act when these affect
   the outcome.
 - For a reversible choice, state a working assumption if it helps work proceed.
