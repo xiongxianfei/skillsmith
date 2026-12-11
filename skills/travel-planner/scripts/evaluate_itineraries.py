@@ -94,8 +94,11 @@ def evaluate_plan(plan: Dict[str, Any]) -> Dict[str, Any]:
             amount = price.get("amount")
             if amount is not None:
                 _number(amount, f"{cid}.price.amount", 0)
-            if status_map.get("fare_checkout") == "pass" and price_status != "checkout_verified":
-                raise EvaluationError(f"{cid}: fare_checkout cannot pass unless price.status=checkout_verified")
+        if status_map.get("fare_checkout") == "pass":
+            if price is None or price.get("status") != "checkout_verified" or price.get("amount") is None:
+                raise EvaluationError(
+                    f"{cid}: fare_checkout requires price.status=checkout_verified and a numeric price.amount"
+                )
 
         raw_scores = candidate.get("scores")
         if not isinstance(raw_scores, dict):

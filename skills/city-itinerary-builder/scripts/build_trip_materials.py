@@ -2,14 +2,14 @@
 """Validate one canonical itinerary and render portable planning artifacts.
 
 Usage: python build_trip_materials.py trip.json [output_directory]
-Dependencies: Python 3.9+ standard library only. Never geocodes or routes.
+Dependencies: Python 3.9+ with IANA time zone data. Never geocodes or routes.
 """
 import csv
 import html
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -34,11 +34,22 @@ def iso(value, context):
         fail(f'{context}: expected valid YYYY-MM-DD')
 
 
-def minutes(value, context):
+def utc_instant(day, value, zone, context):
     if not isinstance(value, str) or not CLOCK.fullmatch(value):
         fail(f'{context}: expected HH:MM local 24-hour time')
     h, m = map(int, value.split(':'))
-    return 60 * h + m
+    wall = datetime(day.year, day.month, day.day, h, m)
+    # A gap round-trips to no instant, a repeated time to two, an ordinary time to one.
+    instants = set()
+    for fold in (0, 1):
+        instant = wall.replace(tzinfo=zone, fold=fold).astimezone(timezone.utc)
+        if instant.astimezone(zone).replace(tzinfo=None) == wall:
+            instants.add(instant)
+    if not instants:
+        fail(f'{context}: nonexistent local time {value} in {zone}')
+    if len(instants) > 1:
+        fail(f'{context}: ambiguous local time {value} in {zone}')
+    return instants.pop()
 
 
 def coords_ok(lat, lon):
@@ -54,7 +65,7 @@ def verify(data):
         if not isinstance(trip.get(key), str) or not trip[key].strip():
             fail(f'trip.{key} is required')
     try:
-        ZoneInfo(trip['timezone'])
+        zone = ZoneInfo(trip['timezone'])
     except (ZoneInfoNotFoundError, ValueError):
         fail('trip.timezone must be a valid IANA time zone')
     begin, finish = iso(trip.get('start_date'), 'trip.start_date'), iso(trip.get('end_date'), 'trip.end_date')
@@ -102,7 +113,8 @@ def verify(data):
             bid = block.get('block_id')
             if not isinstance(bid, str) or not bid or bid in blocks:
                 fail(f'day {d}: duplicate or missing block_id')
-            a, b = minutes(block.get('start'), f'block {bid} start'), minutes(block.get('end'), f'block {bid} end')
+            a = utc_instant(d, block.get('start'), zone, f'block {bid} start')
+            b = utc_instant(d, block.get('end'), zone, f'block {bid} end')
             if b <= a:
                 fail(f'block {bid}: end must be after start on same day')
             if prev is not None and a < prev:
@@ -138,7 +150,7 @@ def verify(data):
         if any(v is not None for v in (dur, dist, geom)):
             if not (leg.get('source_url') and leg.get('verified_at')):
                 fail(f'leg {n}: metrics or route geometry require source_url and verified_at')
-        if dur is not None and dur > start2 - end1:
+        if dur is not None and dur > (start2 - end1).total_seconds() / 60:
             fail(f'leg {n}: sourced journey exceeds time between blocks')
         if geom is not None:
             if not isinstance(geom, dict) or geom.get('type') != 'LineString':

@@ -54,6 +54,38 @@ class EvaluateTests(unittest.TestCase):
         with self.assertRaises(mod.EvaluationError):
             mod.evaluate_plan(plan)
 
+    def test_passed_checkout_requires_an_observed_amount(self):
+        for fields in (
+            {},
+            {"price": None},
+            {"price": {"status": "checkout_verified"}},
+            {"price": {"status": "checkout_verified", "amount": None}},
+        ):
+            with self.subTest(fields=fields):
+                plan = self.base()
+                candidate = plan["candidates"][0]
+                del candidate["price"]
+                candidate.update(fields)
+                with self.assertRaisesRegex(mod.EvaluationError, "fare_checkout"):
+                    mod.evaluate_plan(plan)
+
+    def test_pending_checkout_without_price_is_provisional(self):
+        plan = self.base()
+        candidate = plan["candidates"][0]
+        candidate["hard_checks"]["fare_checkout"] = "pending"
+        del candidate["price"]
+        report = mod.evaluate_plan(plan)
+        self.assertEqual(report["candidates"][0]["pending_checks"], ["fare_checkout"])
+        self.assertIsNone(report["winner_id"])
+
+    def test_no_price_required_for_plans_without_fare_checkout(self):
+        plan = self.base()
+        plan["hard_requirements"].remove("fare_checkout")
+        candidate = plan["candidates"][0]
+        del candidate["hard_checks"]["fare_checkout"]
+        del candidate["price"]
+        self.assertEqual(mod.evaluate_plan(plan)["winner_id"], "a")
+
     def test_missing_required_check_errors(self):
         plan = self.base()
         del plan["candidates"][0]["hard_checks"]["airport"]

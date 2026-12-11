@@ -20,10 +20,13 @@ def main():
     if not repo.is_dir() or not TEMPLATE.is_dir():
         print("ERROR: repository or bundled template directory is missing", file=sys.stderr)
         return 2
-    if target_arg.is_absolute() or target_arg == Path("."):
-        print("ERROR: --target must be a non-root, relative directory", file=sys.stderr)
+    if target_arg.anchor:
+        print("ERROR: --target must be relative to the repository", file=sys.stderr)
         return 2
     target = (repo / target_arg).resolve()
+    if target == repo:
+        print("ERROR: --target must be a non-root, relative directory", file=sys.stderr)
+        return 2
     try:
         target.relative_to(repo)
     except ValueError:
