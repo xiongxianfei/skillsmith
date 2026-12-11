@@ -1,6 +1,6 @@
 ---
 name: local-food-and-dining-research
-description: Research and classify a city's local dishes, drinks, and culinary experiences, score foods and venue suitability separately, and link each food to evidence-backed places to try it. Use for must-try food inventories, regional specialty comparisons, food checklists, culinary itineraries, and restaurant-to-dish matching. Run independently or alongside city-attraction-research without duplicating attraction rankings.
+description: Research and classify a city's local dishes, drinks, and culinary experiences, score foods and venue suitability separately, and link each food to evidence-backed places to try it. Use for must-try food inventories, regional specialty comparisons, food checklists, culinary shortlists, and restaurant-to-dish matching. Run independently or alongside city-attraction-research without duplicating attraction rankings.
 metadata:
   version: "2.0.0"
 ---
@@ -11,7 +11,7 @@ Build **two connected but distinct research layers**: (1) foods and drinks, (2) 
 
 ## When to use
 
-- A traveler requests a comprehensive foods-to-try list for a city such as Samarkand.
+- A traveler requests a comprehensive foods-to-try list for a city.
 - A user wants dish classification, city-specific versus national identity, evidence-based ranking criteria, restaurant suggestions, market tastings, or culinary activities.
 - A user wants a repeatable culinary database and separate food, venue, and match evaluations.
 
@@ -27,7 +27,7 @@ Use specified city and country, season and dates, preferred foods, dietary restr
 
 ## Default research files
 
-Whenever the host can create files, generate **exactly three default outputs** from researched foods, venues and food–venue matches:
+With Python and file access, generate **exactly three default outputs** from researched foods, venues and food–venue matches:
 
 `python scripts/generate_research.py foods.csv venues.csv matches.csv OUTPUT_DIR`
 
@@ -35,7 +35,7 @@ Whenever the host can create files, generate **exactly three default outputs** f
 2. `foods_checklist.csv`: every researched food, ranked where rated, with blank scores for unscored candidates and `undecided` review decisions.
 3. `dining_venues_mymaps.csv`: documented physical venues and their supported food matches, with address-based locations clearly marked provisional.
 
-Use the existing CSV templates and [the output contract](references/output-contract.md) for fields and constraints. Do not create an itinerary or claim that a venue serves a dish without evidence. If file creation is unavailable, provide the structured research and disclose each missing file. `--overwrite` is required to replace outputs. The existing `score_and_validate.py` and `export_venues_mymaps.py` commands, source CSV files, GeoJSON and location-review reports remain **optional**, unchanged features. Native ChatGPT maps are conditional on host support.
+Use the existing CSV templates and [the output contract](references/output-contract.md) for fields and constraints. Do not create an itinerary or claim that a venue serves a dish without evidence. If generation is unavailable, provide the structured research and disclose each missing file. `--overwrite` is required to replace outputs. The existing `score_and_validate.py` and `export_venues_mymaps.py` commands, source CSV files, GeoJSON and location-review reports remain **optional**, unchanged features. Native ChatGPT maps are conditional on host support.
 
 ## Workflow
 
@@ -45,13 +45,13 @@ Use the existing CSV templates and [the output contract](references/output-contr
 4. **Classify foods:** Assign exactly one full-name category from `references/food-categories-and-scoring.md`. Add secondary tags and `geographic_identity` (`city_specific_style`, `regional`, `national`, or `shared_cross_border`). Never use single-letter category codes.
 5. **Score foods independently of venues:** Use five integer 0–5 ratings and food-specific weights, then derive 0–100 score and priority tier. Unresearched foods remain unscored, not zero. Record editorial rationale and source confidence.
 6. **Discover and verify venues:** Maintain venue profiles with names, addresses, type, location, source URLs, verification date, opening/menu uncertainty, accessibility, and status. Search independently for dish-specific evidence. Do not invent actual restaurant existence or attribute dishes on guesswork.
-7. **Evaluate food–venue matches separately:** For **each dish–venue pair**, score match quality, preparation evidence, cultural character, practicality, and evidence confidence. The resulting 0–100 **venue suitability for this food** is not a global restaurant rating. If a venue serves multiple dishes, create multiple match rows; do not copy the same score without assessment.
-8. **Build selections:** Offer shortlists for 1, 2, 3 and 4+ days or dates supplied. Combine market samples and tea with meals; avoid scheduling multiple substantial meals solely to tick boxes. Consider seasonal availability, meal timing, closures, dietary safety, and geographic clusters.
+7. **Evaluate food–venue matches separately:** For each supported pair, score match quality, preparation evidence, cultural character, practicality and evidence confidence. Supply all five ratings or leave the set blank. Scored matches require a dish-specific source and `menu_status` of `verified` or `plausible_needs_confirmation`. The resulting 0–100 **venue suitability for this food** is not a global restaurant rating. If a venue serves multiple dishes, create multiple match rows; do not copy the same score without assessment.
+8. **Build selections:** Tailor a shortlist to the requested visit length and meal capacity. Leave timed stops and transfers to itinerary planning. Combine market samples and tea with meals; avoid scheduling multiple substantial meals solely to tick boxes. Consider seasonal availability, meal timing, closures, dietary safety, and geographic clusters.
 9. **Deliver and refresh:** Provide categorized food research and a separate venue-match table with evidence status. Generate the three default files using `scripts/generate_research.py` when file tools are available; make richer reports and GeoJSON optional. Recheck menus and access before travel. The comprehensive inventory is not a mandated eating plan.
 
 ## Geographic venue handoff
 
-A dish is **not a map point**. Every map pin represents a researched physical venue and links food matches to that location. Maintain stable `place_id`, `venue_id`, sourced coordinates (when available), clean `map_address` (when using address-based Google My Maps placement), and independent location/menu/operation statuses. For map requests, read [mapping and My Maps reference](references/mapping-and-mymaps.md). Run `python scripts/export_venues_mymaps.py dining_venues.csv foods_scored.csv food_venue_matches.csv output/` when Python/file tools are available; it writes Google My Maps CSV, GeoJSON only for sourced coordinates, and a withheld-location report. **Addresses resolved by Google remain provisional until reviewed**, regardless of venue-match score. Native ChatGPT map display is optional and must never be asserted as visible when unsupported. Avoid downloadable HTML maps with public OpenStreetMap tile URLs. See [the output contract](references/output-contract.md).
+A dish is **not a map point**. Every map pin represents a researched physical venue and links food matches to that location. Maintain stable `place_id`, `venue_id`, sourced coordinates (when available), clean `map_address` (when using address-based Google My Maps placement), and independent location/menu/operation statuses. For map requests, read [mapping and My Maps reference](references/mapping-and-mymaps.md). For optional GeoJSON and a withheld-location report, run `python scripts/export_venues_mymaps.py dining_venues.csv foods_scored.csv food_venue_matches.csv output/` when Python/file tools are available; it writes Google My Maps CSV, GeoJSON only for sourced coordinates, and a withheld-location report. **Addresses resolved by Google remain provisional until reviewed**, regardless of venue-match score. Native ChatGPT map display is optional and must never be asserted as visible when unsupported. Avoid downloadable HTML maps with public OpenStreetMap tile URLs. See [the output contract](references/output-contract.md).
 
 For a combined destination-day plan, pass the ranked food inventory, verified venue identities and food–venue matches to [City Itinerary Builder](../city-itinerary-builder/SKILL.md) if installed; it owns meal scheduling, feasible routes and travel materials. This food skill remains independently usable when that sibling skill is absent.
 

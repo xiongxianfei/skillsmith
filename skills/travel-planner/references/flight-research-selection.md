@@ -83,7 +83,7 @@ For each **complete itinerary**, record `pass | fail | pending`, rationale and p
 | `baggage` | Mandatory bags allowed under exact fare | Fail or make fare change to compliant fare |
 | `connection` | Maximum stops, sufficient protected transfer time, correct transit docs | Fail or mark pending until verified |
 | `budget_hard` (optional) | Verified all-in cash outlay ≤ strict cap | Do not reject purely on outdated/derived quote; pending if cost unknown |
-| `fare_checkout` | Current final quote observed for exact offer | Pending unless `price.status=checkout_verified`; this controls verified shortlist level |
+| `fare_checkout` | Current final quote observed for exact offer | Keep pending until `price.status=checkout_verified` and `price.amount` is a finite, nonnegative number in the quoted currency. |
 
 Where an actual airline inventory tool is unavailable, the agent can still produce a conditional comparison but cannot assert real-time seats or checkout bookability.
 

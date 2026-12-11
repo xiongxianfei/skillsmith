@@ -7,7 +7,7 @@
 3. Generate one candidate style at a time. Request a **change only to hair**; retain face proportions, hairline where possible, ears, eyes, lighting, clothing and background.
 4. Reject any preview that changes facial identity/features, introduces an implausible whorl, contradicts the cut structure, or alters the intended side taper.
 5. Select genuinely different finalist cuts on the same anchor. Use consistent zoom and view. Add captions **after generation** (not baked into the photograph) to reduce garbled labels.
-6. Only after shortlist agreement, create right/left oblique, side, posterior and superior barber views as justified. Use real source angle photos for each view if possible. Generated missing angles are artistic extrapolations.
+6. Once the user has chosen a cut or supplied a specific style, create the requested views that show its structure. Use real source angle photos for each view if possible. Generated missing angles are artistic extrapolations.
 
 ## Reusable image prompts
 
@@ -27,7 +27,7 @@
 
 **A. Hero look:** One large, clear front or 45° image of the *preferred styling*. Label the finished aesthetic separately from cutting directions.
 
-**B. Technical sheet:** Real or source-grounded right/left 90° side profiles, posterior view, and where relevant a top view, plus short verified callouts on upper-side length, taper height, ear clearance, crown continuity and nape. For a fade-focused barber and a no-short-sides preference, prominently write `KEEP UPPER SIDES CONNECTED AND FULLER; LOW TAPER ONLY; DO NOT SHAVE HIGH`.
+**B. Technical sheet:** Real or source-grounded right/left 90° side profiles, posterior view, and where relevant a top view, plus short verified callouts on upper-side length, taper height, ear clearance, crown continuity and nape. Highlight any cut-specific instruction the barber might otherwise miss, such as keeping the upper sides connected for a low taper.
 
 ## Acceptance checklist
 

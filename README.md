@@ -28,16 +28,16 @@ Skillsmith is a collection of AI skills for writing, learning, travel, productiv
 | [vocabulary-mastery](skills/vocabulary-mastery/SKILL.md) | `/vocabulary-mastery` | English-only skill instructions generating two complete, separate ten-domain vocabulary references (English first, Simplified Chinese second), each with learning connections and recall questions |
 | [restaurant-menu-advisor](skills/restaurant-menu-advisor/SKILL.md) | `/restaurant-menu-advisor` | Restaurant menu advisor for choosing what to order from supplied menu photos, pasted menus, or readable dish evidence, with allergy-aware boundaries and illustrative visual briefs |
 | [flashcard-generator](skills/flashcard-generator/SKILL.md) | `/flashcard-generator` | Source-grounded spaced-repetition flashcard generator for Anki cards, cloze deletions, memory prompts, durable recall practice, and retention cards |
-| [quiz-generator](skills/quiz-generator/SKILL.md) | `/quiz-generator` | Source-grounded diagnostic quiz generator for quizzes, comprehension checks, MCQs, short-answer items, answer keys, rationales, feedback, and rubrics |
+| [quiz-generator](skills/quiz-generator/SKILL.md) | `/quiz-generator` | Interactive quiz practice or source-grounded assessment materials with questions, answer keys, feedback and rubrics |
 | [communicator](skills/communicator/SKILL.md) | `/communicator` | Draft formal Russian messages from Chinese input, with Chinese translation and cultural strategy notes |
-| [doctor](skills/doctor/SKILL.md) | `/doctor` | Medical consultation — symptoms, medications, lab reports, health advice, with referral guidance and safety flags |
+| [doctor](skills/doctor/SKILL.md) | `/doctor` | Health information on symptoms, medication labels and test reports, with urgent-care and referral guidance |
 | [fitness-coach](skills/fitness-coach/SKILL.md) | `/fitness-coach` | Personal fitness coach — training plans, exercise technique, nutrition, and recovery advice |
 | [nvc](skills/nvc/SKILL.md) | `/nvc` | Nonviolent Communication coach — rewrites harsh or blaming messages into NVC framework (observation, feeling, need, request) |
 | [email-writer](skills/email-writer/SKILL.md) | `/email-writer` | Draft, reply to and polish action-focused workplace emails in the requested language, with factual placeholders and adaptable tone |
-| [journaling](skills/journaling/SKILL.md) | `/journaling` | Guided daily reflection coach — turns your day into structured reflection, deep-dive prompts, an optional journal draft, and a clear intention for tomorrow |
+| [journaling](skills/journaling/SKILL.md) | `/journaling` | Guided daily reflection coach — turns your day into structured reflection, deep-dive prompts, a faithful journal draft or an optional intention for tomorrow |
 | [study-planner](skills/study-planner/SKILL.md) | `/study-planner` | Learning plan designer — turns any learning goal into a phased roadmap with weekly tasks, milestones, and curated resource recommendations |
 | [language-tutor](skills/language-tutor/SKILL.md) | `/language-tutor` | Language learning tutor for any language — sentence correction, grammar, vocabulary, writing feedback, and conversation practice with targeted exercises |
-| [oscp-coach](skills/oscp-coach/SKILL.md) | `/oscp-coach` | OSCP exam preparation coach — Socratic methodology guidance, 3-tier hint system, enumeration framework, and OSCP-allowed toolset enforcement |
+| [oscp-coach](skills/oscp-coach/SKILL.md) | `/oscp-coach` | OSCP exam preparation through Socratic study, evidence interpretation, defensive concepts and report review |
 
 ---
 
@@ -45,7 +45,7 @@ Skillsmith is a collection of AI skills for writing, learning, travel, productiv
 
 Download a complete skill folder from `skills/` and place it in your host’s skill directory.
 
-If migrating from `email-drafter`, remove its old skill folder and use `/email-writer`. Emails follow the requested language; Chinese translations and writing-strategy notes are available on request.
+If migrating from `email-drafter`, remove its old skill folder and use `/email-writer`. Emails follow the requested language. The default draft includes a brief strategy note. Ask for email only to omit commentary, or request a translation.
 
 ### Claude Code
 
@@ -159,7 +159,7 @@ Best for: deep study of an English word, bilingual lexical reference notes, homo
 
 ### `restaurant-menu-advisor` — Restaurant Menu Advisor
 
-Compares supplied restaurant-menu evidence against taste, budget, appetite, dietary restrictions, allergies, and sharing context, then returns a small grounded shortlist, one leading recommendation, staff-confirmation questions when needed, and a copyable illustrative visual brief.
+Compares supplied menu evidence against taste, budget, appetite and dietary constraints. A supported recommendation includes a shortlist and an illustrative visual brief. With unresolved allergy questions, the diner gets specific checks for restaurant staff before choosing.
 
 Best for: choosing from unfamiliar menus, deciding quickly at a restaurant, comparing a few dishes, handling allergy uncertainty conservatively, and previewing a likely dish appearance without treating generated images as restaurant photos.
 
@@ -183,11 +183,11 @@ Use it when you want to assess understanding or diagnose gaps. For best results,
 
 Takes your Chinese description of what you want to say and produces:
 
-1. **Russian message** — Ready to send, culturally appropriate, using formal "Вы" register with proper greetings and closings.
+1. **Russian message** — Ready to send, with a greeting and level of formality suited to the recipient.
 2. **Chinese translation** — Exact translation of the Russian message.
 3. **沟通建议** — Cultural strategy notes explaining the phrasing choices.
 
-Default recipient is an elderly Russian landlady (Татьяна). Mention a different recipient/context in your input to adapt the tone.
+Supply the recipient or relationship when it matters. For an unnamed recipient, the draft uses a polite greeting. Ask for the Russian message alone to omit the translation and notes.
 
 Best for: landlord communication, formal letters, official correspondence with Russian contacts.
 

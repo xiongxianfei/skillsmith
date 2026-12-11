@@ -5,8 +5,8 @@ Use these attributes and options as starting points. Suggest importance weights 
 | Attribute | Options |
 |---|---|
 | Surface type | Speed (smooth) / Balanced / Control (textured) |
-| Size | Small (<=300 mm wide) / Medium (300-400) / Large (400-500) / Extended desk mat (>500) |
-| Thickness | <=2 mm / 3 mm / 4 mm / >4 mm |
+| Size | Small (<=300 mm wide) / Medium (>300–400) / Large (>400–500) / Extended desk mat (>500) |
+| Thickness | <=2 mm / >2–3 mm / >3–4 mm / >4 mm |
 | Base | Rubber non-slip / Cloth / Hard or glass surface |
 | Edge | Stitched / Unstitched |
 | Material | Cloth / Hard plastic / Glass / Hybrid |

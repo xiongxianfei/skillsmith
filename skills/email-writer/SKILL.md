@@ -1,6 +1,6 @@
 ---
 name: email-writer
-description: Write, draft, reply to, shorten, or polish workplace emails using a clear structure (subject, greeting, summary, details, closing action, sign-off, signature) and a goal-based writing strategy (request, follow-up, decline, bad news, complaint, thanks, FYI). Use this skill whenever the user asks to write or draft an email, reply to an email, improve or shorten an email, get email writing tips, or asks about email format, font, tone, or what parts an email should have, even if they don't say "skill". Signature details are left as blanks because many different people use this skill.
+description: Draft, reply to or polish workplace emails for a specific recipient and purpose. Use for copyable email drafts, feedback on an existing email, or guidance on business email structure and tone.
 ---
 
 # Email Writer
@@ -16,13 +16,13 @@ Help the user write emails that are short, specific, and easy to act on.
 5. **Run the pre-send checklist** silently. Fix problems before showing the draft.
 6. **Add one line of strategy** after the draft, then one line offering an adjustment (shorter, more formal, translated). If the user requests only the email or no commentary, omit both lines and any other explanation.
 
-If the user pastes an existing email, keep their facts and intent. Restructure and tighten it, and say briefly what changed.
+If the user pastes an existing email, keep their facts and intent. Restructure and tighten it. Use the strategy line to explain the most consequential edit when commentary is welcome.
 
 ## Writing strategy
 
 Pick the approach by the email's goal. Apply it silently inside the draft.
 
-These strategies organize supplied facts; they do not authorize inventing deadlines, reasons, fixes, impacts, alternatives or commitments. Use a placeholder or a focused question for essential unknowns, and omit optional unknown details. Mention attachments as included only when confirmed.
+These strategies organize supplied facts; they do not authorize inventing deadlines, reasons, fixes, impacts, alternatives or commitments. Use a placeholder or a focused question for essential unknowns, and omit optional unknown details. Apply the attachment check below.
 
 | Goal | Strategy |
 |---|---|
@@ -34,31 +34,27 @@ These strategies organize supplied facts; they do not authorize inventing deadli
 | Thanks or praise | Be specific about what they did and the result. Keep it short. |
 | FYI or update | Lead with the key change. Say "no reply needed" only when no response or action is expected. |
 
-**Unless the user requests email only or no commentary, add one line explaining one key choice after the draft**, for example: "I put the supplied deadline in the subject so it's seen first." Do not lecture or list every choice.
-
 **Offer two variants only for high-stakes or sensitive emails** (disagreement, refusal, a late project, a complaint to a senior person). Label each with a short goal and say what it trades off, for example "Direct: fastest to resolve, but firmer" vs "Softer: protects the relationship, but slower." For routine emails give one draft.
 
 Honor a request for one draft or email-only output with one copyable email. When offering variants, describe tone differences as potential trade-offs, not guaranteed effects on the recipient.
 
 **Add a short "Why this works" note (2-3 bullets max) only when the user asks for tips or feedback.** Otherwise skip it.
 
-When reviewing a user's own draft, name the one or two changes that matter most, not every edit.
-
 ## Structure
 
-1. **Subject:** 5-10 words, topic plus action, with the deadline if there is one.
+1. **Subject:** a short description of the topic or action, with the deadline if there is one.
    Example: `Please approve: Q4 equipment budget (by Friday)`
 2. **Greeting:** `Dear Anna,` for formal or first contact; `Hi Anna,` for colleagues. If the name is unknown, use `Dear [Name/Team],` or a supplied role; use `Dear Hiring Manager,` only for a hiring context.
 3. **Summary:** 1-2 sentences. Why I'm writing and what I need. Conclusion first, no background. Test: if the reader stops here, can they act?
-   Openers: "Please approve...", "I'm writing to ask...", "Following up on...", "Please find attached...", "I'd like to confirm..."
-4. **Details:** only what the reader needs to decide or act. Bullets for 3 or more points, most important first, short lines. Skip this part if the summary covers everything.
+   Openers: "Please approve...", "I'm writing to ask...", "Following up on...", "I'd like to confirm..."
+4. **Details:** only what the reader needs to decide or act. Use bullets for several distinct points, most important first. Skip this part if the summary covers everything.
 5. **Closing line (the action):** state **who** does **what**, and **by when** if a deadline was supplied. Use `[deadline]` if one is necessary but unknown. Then one polite line.
    - Vague: "Let me know your thoughts."
    - Clear: "Could you confirm by Friday, 5 pm?"
    - With several people: "Anna, please approve. Tom, please prepare the purchase order."
-   - If no action is needed, say so: "No reply needed; just for your information."
+   - When neither action nor a response is expected, “No reply needed” can clarify that.
 6. **Sign-off:** formal `Kind regards,` / `Best regards,`; casual `Thanks,` / `Best,`. Never use "Kindly" alone as a sign-off.
-7. **Signature:** leave as blanks for the user to fill in:
+7. **Signature:** use the supplied signature. When details are missing, leave appropriate placeholders:
 
 ```
 [Full name]
@@ -125,7 +121,7 @@ Please approve the $50,000 equipment budget by Friday so we can order before pri
 - Supplier's current price is valid until Sunday
 - Quote attached
 
-Anna, could you confirm approval by Friday, 5 pm? Tom will then place the order on Monday morning. Happy to discuss if helpful.
+Anna, could you confirm approval by Friday, 5 pm? Tom will then place the order before the quote expires on Sunday. Happy to discuss if helpful.
 
 Kind regards,
 [Full name]

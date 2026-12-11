@@ -16,7 +16,7 @@ Only the three files appear in the new default output directory. The existing `s
 2. Complete candidate food inventory, organized under full category names; distinct dish variants are not inflated into separate meals without a reason.
 3. Food rankings (food score /100; separate score tiers), with rationale and stated traveler baseline.
 4. Venue research and a dish-to-venue table: name, matched food, evidence confidence/menu status, venue suitability **for that food** /100, location, and timing cautions.
-5. Selective 1-, 2-, 3-, and 4+-day tasting suggestions; avoid excessive meals.
+5. Tasting suggestions tailored to the requested visit length, dietary constraints and meal capacity.
 6. Seasonal, dietary, allergen, source, and opening-hours uncertainty.
 
 ## Existing source CSV formats (inputs and optional legacy commands)

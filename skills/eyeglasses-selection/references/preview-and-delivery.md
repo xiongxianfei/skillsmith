@@ -4,7 +4,7 @@
 
 **Stage A — Explore types:** Compare about 8–10 distinct, brand-neutral shape/construction examples at one consistent frontal camera angle. Use a neutral clear-lens design. Keep the *same anchor face* and preferably the same hair, outfit, expression, lighting, crop and size. Use these as illustrations of style **not fit**.
 
-**Stage B — Refine finalists:** Choose 2–3 shapes; compare real size ranges, different rim thicknesses/colours/materials as available. Only then add right and left ~45° oblique and an actual ~90° lateral view. If the user is choosing purchasable models, use actual frame photographs and dimensions where available; never claim a synthetic generic shape is a real product.
+**Stage B — Refine finalists:** Choose 2–3 shapes; compare real size ranges, different rim thicknesses/colours/materials as available. For a selected frame, add oblique or lateral views when they answer the requested comparison. If the user is choosing purchasable models, use actual frame photographs and dimensions where available; never claim a synthetic generic shape is a real product.
 
 ## Quality-control procedure
 

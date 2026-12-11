@@ -12,11 +12,11 @@ Only these three appear in the new default output directory. The legacy `export_
 
 ## Required narrative outputs
 
-1. City identity (five to seven grounded dimensions).
+1. Grounded summary of the city’s distinctive experiences.
 2. Search coverage and notable unverified candidates; state if inventory is partial.
 3. Full primary-category taxonomy with exact descriptive labels.
 4. Master ranked table of evaluated entries: name, primary category, key tags, five ratings on request, /100 score, tier, short why-visit rationale and estimated time.
-5. Separate itinerary choices for the user's trip duration. Favor geographic continuity and category diversity; never equate the entire research inventory with a mandatory sightseeing schedule.
+5. When requested, offer a shortlist for the visit duration, considering geographic continuity and category diversity. Leave daily scheduling to the itinerary stage.
 6. Practical verification section: booking, closures, accessibility, location, source dates.
 
 ## Inventory fields

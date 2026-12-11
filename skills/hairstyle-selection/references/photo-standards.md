@@ -20,7 +20,7 @@ Use this reference when the user requests photographs, multi-angle assessment, o
 - Use a rear camera at approximately eye level and about 1.5–2 metres away (adjust based on lens). Keep zoom/focal length and framing comparable. Avoid ultrawide close selfies, beauty filters and strong portrait blur around the hairline.
 - Keep the head upright and face at a neutral expression; preferably move the camera around the subject instead of repeatedly turning/tilting the head.
 - Keep the entire hair silhouette, temples, ears, nape and upper shoulders in frame. For superior view, raise the camera over an upright head or have someone hold it securely overhead.
-- Take natural air-dried, unstyled hair first when diagnosing *hair behaviour*; if desired, take a second styled set, clearly labelled. Record whether combing, heat, styling products or chemical treatment were used.
+- Take natural air-dried, unstyled hair first when assessing natural hair behaviour; if desired, take a second styled set, clearly labelled. Record whether combing, heat, styling products or chemical treatment were used.
 - If glasses are routinely worn, photograph at least one oblique angle with glasses to check side volume where arms rest.
 - Use neutral filenames without names, birthdates or location; strip unnecessary EXIF if the user can do so safely. This does not remove facial identifiability.
 
