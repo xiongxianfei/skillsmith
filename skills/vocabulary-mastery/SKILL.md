@@ -3,8 +3,7 @@ name: vocabulary-mastery
 description: >
   Creates a comprehensive bilingual English and Simplified Chinese lexical reference
   for one English word or fixed expression across ten linguistic dimensions.
-  Use when a learner asks for a deep word breakdown, pronunciation, morphology,
-  meaning, collocations, grammar, discourse usage, or bilingual lexical study.
+  Use when the learner wants an in-depth word profile or a complete bilingual lexical reference.
 ---
 
 # Vocabulary Mastery: Complete Bilingual Lexical Reference

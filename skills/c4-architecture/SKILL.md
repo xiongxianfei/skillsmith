@@ -2,8 +2,7 @@
 name: c4-architecture
 description: >-
   Designs, updates, and reviews software architecture with C4 views expressed in D2.
-  Use for system context, container and component diagrams, architecture changes,
-  runtime/deployment views, design reviews, or Git-maintained architecture documentation.
+  Use for C4 system context, container, component, dynamic or deployment views and reviews of D2 architecture packages.
 license: MIT
 compatibility: Requires access to the whole skill directory. Python 3.9+ is needed for bundled helpers; D2 CLI 0.7+ is needed for actual diagram formatting, validation, and SVG rendering. Git is optional.
 metadata:
@@ -35,7 +34,7 @@ Use the project's established structure. Where a new package is needed, the bund
 ## Workflow
 
 1. Identify the requested change, evidence, affected diagram levels, and decision points. Preserve unrelated files and existing stable IDs.
-2. Update `model.d2` first for structural changes; update only affected views, specifications, and ADRs. Do not replace existing design intent with code-derived guesses.
+2. For review, trace the existing model through the affected views and report discrepancies. For structural edits, update `model.d2` first, then the affected views, specifications and ADRs. Preserve accepted design intent.
 3. Label directed relationships by purpose and known protocol. Avoid mixing internal components into a context view.
 4. Before running a generator, verify its target. To create a new package without overwriting files:
 
@@ -44,8 +43,8 @@ Use the project's established structure. Where a new package is needed, the bund
    python3 <skill-root>/scripts/init_project.py --repo . --target architecture
    ```
 
-   Follow the selected repository convention; Skillsmith uses inline Mermaid rather than this D2 starter. The initializer only copies missing files; starter content is fictional and must be replaced before approval.
-5. When D2 is available, format, check, and render the selected package:
+   The target must resolve to a subdirectory of the repository. The initializer copies missing files only. Replace fictional starter content with the project’s actual design.
+5. These helpers expect `model.d2`, `views/context.d2` and `views/container.d2`. For another layout, use the project’s own commands. For review, `check` validates sources and renders into a temporary directory. For a strict no-write review, inspect existing sources and previews. `format` rewrites sources throughout the package and `render` writes SVGs under `diagrams/`. Use them only when those changes are in scope:
 
    ```sh
    python3 <skill-root>/scripts/architecture.py format --root <architecture-dir>
@@ -53,7 +52,7 @@ Use the project's established structure. Where a new package is needed, the bund
    python3 <skill-root>/scripts/architecture.py render --root <architecture-dir>
    ```
 
-   `check` runs D2 validation, formatting checks, and test renders; it does not establish architectural correctness. If D2 is missing, report that validation/rendering was **not run**.
+   If D2 is unavailable, report the skipped checks and renders.
 6. Inspect rendered SVGs for legibility, boundaries, edge direction, labels, and missing/duplicated elements. Consult [review checklist](references/review-checklist.md) before review handoff.
 7. Summarize changed sources and views, requirement traceability, assumptions, ADR impacts, risks, actual checks run, skipped checks, and decisions requiring human review.
 

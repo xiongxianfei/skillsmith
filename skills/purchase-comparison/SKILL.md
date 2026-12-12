@@ -1,6 +1,6 @@
 ---
 name: purchase-comparison
-description: Build a personalized purchase decision framework with suggested attribute weights and option suitability scores. Use for choosing a purchase category, deciding what attributes matter, exploring options, or comparing, shortlisting and ranking product models, including the Black Friday comparison sheet. Named products and spreadsheets are optional.
+description: Build a personalized purchase decision framework with suggested attribute weights and option suitability scores. Use for choosing a purchase category, deciding what attributes matter, exploring options, or comparing, shortlisting and ranking product models. Named products and spreadsheets are optional.
 ---
 
 # Purchase comparison
@@ -27,35 +27,12 @@ When requested, use user-provided or adopted preferences. Do not silently use un
 
 1. **Research candidates.** Record exact models, including version or size (for example `ZA12`, not `ZA`). Use official specifications where possible; record source and verification status for every spec. Mark memory or review-site facts `Verified = No`. Never invent specifications, prices or review numbers; leave unknown values blank.
 2. **Score and reject.** Match each known value to an option. Flag unmatched values, missing option scores and missing weights. Unknown is not zero: do not present an incomplete total as a complete comparable result. A known matched `X` rejects the candidate even if other values are unknown. Keep raw facts separate from calculated scores.
-3. **Explain results.** When inputs support ranking, give the top one to three, the decisive attributes, anything unverified and aspects needing hands-on testing (shape, click feel, texture). Otherwise explain what prevents ranking. Update the final score in `tblItems` only when that tracker is already in use, accessible and writable through available capabilities; report an update only after it succeeds.
+3. **Calculate totals.** For complete, eligible candidates, sum each adopted or user-provided weight multiplied by its option score. Show the percentage as `100 × total / (5 × sum of weights)` only for nonnegative weights with a positive sum and scores in 0–5. Otherwise keep the raw total and flag percentage normalization as unresolved.
+4. **Explain results.** When inputs support ranking, give the top one to three, the decisive attributes, anything unverified and aspects needing hands-on testing (shape, click feel, texture). Otherwise explain what prevents ranking. Update `tblItems` only when the user has authorized updates to that tracker and it is available. Report an update only after it succeeds.
 
-## Sheet layout (always the same)
+## Spreadsheet delivery
 
-When a sheet is requested, use one sheet per item type. Columns: `Model | Row | <attribute 1> | <attribute 2> | ... | Total`, then optional `Source` and `Verified`. The `Row` column lets the user filter. Three header rows, then two rows per model:
-
-| Model | Row | Layout | Weight (g) |
-|---|---|---|---|
-| Header | Weight | 3 | 2 |
-| Header | Options | Full / TKL / 75% / 65% | <50 / 50–60 / >60–70 / >70 |
-| Header | Option score | 1 / 5 / 5 / 3 | 2 / 5 / 4 / 0 |
-| Model A | Value | TKL | 58 |
-| Model A | Score | 5 | 5 |
-
-Numbers above illustrate the format; they are not defaults. The interval `>60–70` means greater than 60 and at most 70.
-
-- **Weight row:** user-provided or adopted importance weights. Negative weights remain allowed under the existing contract.
-- **Options row:** mutually exclusive choices separated by ` / `; numeric ranges cover every realistic value.
-- **Option score row:** user-provided or adopted scores in Options order, usually 0–5. `X` means reject when a model's value matches that option. Do not invent exclusions or preset Must/Prefer scores.
-- **Value row:** raw facts, with unknowns blank and sources and verification status recorded.
-- **Score row:** look up each Value using Options and Option score. `Total` appears only on Score rows: sum of weight × score, with the percentage relative to `5 × sum(weights)`. Any matched `X` makes Total show `Rejected`.
-
-The existing percentage policy is unspecified for negative weights, scores outside 0–5 and a zero denominator. Preserve supplied values and the raw weighted-sum formula; flag normalization as unresolved in these cases instead of inventing a replacement or presenting a misleading percentage. Never divide by zero. Missing inputs must remain visibly incomplete, including in spreadsheet formulas.
-
-## Building the file
-
-Generate a spreadsheet only when requested and a suitable capability is available. If an xlsx skill is available, read it first. Otherwise use an available spreadsheet tool; if none is available, provide the tables without claiming a file was created.
-
-Preserve the layout above: an Excel table with filterable `Row`, highlighted Option score cells, and Score lookups (for example `INDEX`/`MATCH` with `TEXTSPLIT` or helper ranges). Use helper ranges when splitting option text is unreliable. Use `SUMPRODUCT(weights, scores)` for numeric totals, with guards for rejection, missing inputs and unresolved normalization. Keep suggestion/adoption status explicit alongside the sheet without changing its core layout. Do not claim file creation or tracker updates that did not occur. This skill does not purchase products.
+When a workbook is requested, follow the [comparison workbook layout and formulas](references/workbook.md). If spreadsheet creation is unavailable, provide the tables and identify the missing file. This skill does not purchase products.
 
 Keep replies short. After edits, show only what changed rather than repeating the entire sheet.
 

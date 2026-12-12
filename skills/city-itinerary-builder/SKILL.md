@@ -6,7 +6,7 @@ description: >
   Use for selecting stops, scheduling feasible city days, mapping sourced locations and
   routes, and producing timelines, printable guides, infographic-style plans, navigation
   links and practical checklists. Works with or without separately installed research skills.
-compatibility: Agent Skills-compatible host. Python 3.9+ standard library for optional itinerary validation and HTML/GeoJSON/CSV generation; real route times and live venue access require external providers.
+compatibility: Agent Skills-compatible host. Python 3.9+ with IANA time zone data for optional itinerary validation and HTML/GeoJSON/CSV generation; real route times and live venue access require external providers.
 metadata:
   version: "1.0.0"
   category: "travel"
@@ -50,12 +50,12 @@ route estimates, research rankings or time blocks without an explicit plan revis
 
 - **Quick draft:** feasible-looking, clearly provisional schedule plus blockers/uncertainties and selected alternatives.
 - **Validated itinerary:** structured blocks and sourced practical constraints; still distinguish booking from planning.
-- **Travel materials:** only the requested outputs—checklist, navigation links, timeline, infographic-style HTML and printable guide. Map pins only for verified locations; route geometry only with a sourced routing response. Static HTML is not turn-by-turn navigation.
+- **Travel materials:** the bundled renderer writes the full package. For a subset, render in a temporary directory and deliver only the requested outputs—checklist, navigation links, timeline, infographic-style HTML and printable guide. Map pins only for verified locations; route geometry only with a sourced routing response. Static HTML is not turn-by-turn navigation.
 
 ## Verification and safety
 
 - Do not treat a location name, general web search result, or illustrative example as a verified coordinate. Real-time hours, menus, road closures, and service disruptions must be checked when pertinent and possible.
-- Keep all dates local with IANA time zone and explicit cross-day transitions. The script intentionally rejects an activity that crosses midnight; split it into separate day blocks.
+- Use unique local times in the trip’s IANA time zone and measure transfer windows in elapsed minutes. Flag skipped or repeated clock times the v1 format cannot resolve. Keep local dates and explicit cross-day transitions. The script intentionally rejects an activity that crosses midnight; split it into separate day blocks.
 - If a route provider or geocoder is unavailable, show the itinerary with an **unlocated** report and empty route layer rather than draw straight-line road connections.
 - Navigation links open a separate map application at sourced coordinates; they do not guarantee a viable route, provider availability, or mode-specific navigation.
 - Treat maps, itineraries, guides and images as separate *views of the same factual plan*. Avoid image-based generation of critical schedule text that may silently alter times or spellings.
@@ -68,5 +68,5 @@ route estimates, research rankings or time blocks without an explicit plan revis
 - [Routing and maps](references/routing-and-maps.md): GeoJSON, provenance, pin map versus route, navigation and fallback.
 - [Output contract](references/output-contract.md): generated files, validation, extension points, and QA.
 - Example: [Samarkand itinerary JSON](assets/samarkand_itinerary_example.json), an **unverified illustrative draft** with no fabricated coordinates or route metrics.
-- Optional renderer: `python scripts/build_trip_materials.py <itinerary.json> [output_dir]`; standard library only.
+- Optional renderer: `python scripts/build_trip_materials.py <itinerary.json> [output_dir]`. Python’s `zoneinfo` needs the system IANA database or the `tzdata` package.
 - Focused tests: `python -m unittest discover -s tests -v` from this skill directory. Tests cover example and failure cases; they do not prove live routing or historical research accuracy.

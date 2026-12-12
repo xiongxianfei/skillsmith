@@ -19,11 +19,11 @@
 ## Conventions
 - Sheet names: one capitalized word, no spaces (Places, Food, Culture, Weather, Scenarios, Costs).
 - Fix category and type lists first so filters work.
-- Priority formula (score in column D, adjust the reference): `=IF(D2>=4,"Must",IF(D2=3,"Nice","Optional"))`
+- Make Places and Food Excel tables and validate Score as a whole number from 1 to 5, allowing blanks. Derive Priority from the current row’s Score: `=IF(ISNUMBER([@Score]),SWITCH([@Score],1,"Optional",2,"Optional",3,"Nice",4,"Must",5,"Must",""),"")`. Keep unrated or invalid entries unclassified; flag invalid pasted data for correction.
 - Use a lookup such as XLOOKUP to show names next to IDs in Scenarios.
 
 ## Example Culture themes
-Silk Road trade; Timurid empire; Science and learning; Islamic architecture; Traditional crafts; Food traditions. Keep 5-8 themes. A place has one main Culture ID; for several themes use a small link table (Place ID, Culture ID).
+Silk Road trade; Timurid empire; Science and learning; Islamic architecture; Traditional crafts; Food traditions. Choose themes supported by the city records. A place has one main Culture ID; for several themes use a small link table (Place ID, Culture ID).
 
 ## Example Scenario rows
 | Scenario | Day | Order | Time | Item type | Item ID | Notes |

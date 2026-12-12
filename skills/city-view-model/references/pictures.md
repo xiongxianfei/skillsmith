@@ -23,4 +23,4 @@ Rule of thumb: data to act on (tick, sort, filter) -> table. Data to understand 
 - Same color means the same thing everywhere (Must red, Nice amber, Optional gray).
 - Same names as in the tables.
 - One idea per picture, with a short title.
-- Pictures are working files; copy finished ones to the published folder.
+- Export requested visuals to the user’s chosen destination.

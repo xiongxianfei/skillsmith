@@ -24,9 +24,9 @@ class TripMaterialsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             counts = module.render(self.sample(), pathlib.Path(td))
             self.assertEqual(counts, (2, 0, 2, 0))
-            features = json.loads((pathlib.Path(td) / 'selected_places.geojson').read_text())['features']
+            features = json.loads((pathlib.Path(td) / 'selected_places.geojson').read_text(encoding='utf-8'))['features']
             self.assertEqual(features, [])
-            self.assertIn('location not verified', (pathlib.Path(td) / 'navigation.md').read_text())
+            self.assertIn('location not verified', (pathlib.Path(td) / 'navigation.md').read_text(encoding='utf-8'))
 
     def test_verified_coordinate_maps_once(self):
         trip = self.sample()
@@ -35,10 +35,10 @@ class TripMaterialsTest(unittest.TestCase):
                          location_status='verified', location_source_url='https://example.org/verified', location_verified_at='2026-11-01')
         with tempfile.TemporaryDirectory() as td:
             self.assertEqual(module.render(trip, pathlib.Path(td)), (2, 2, 0, 0))
-            geo = json.loads((pathlib.Path(td) / 'selected_places.geojson').read_text())
+            geo = json.loads((pathlib.Path(td) / 'selected_places.geojson').read_text(encoding='utf-8'))
             self.assertEqual(geo['features'][0]['geometry']['coordinates'], [65.0, 40.0])
             self.assertEqual(len(geo['features']), 2)
-            self.assertIn('api=1&destination=', (pathlib.Path(td) / 'navigation.md').read_text())
+            self.assertIn('api=1&destination=', (pathlib.Path(td) / 'navigation.md').read_text(encoding='utf-8'))
 
     def test_rejects_overlapping_blocks(self):
         trip = self.sample()
@@ -58,13 +58,41 @@ class TripMaterialsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'exceeds time'):
             module.verify(trip)
 
+    def transition_trip(self, date, duration):
+        trip = self.sample()
+        trip['trip'].update(timezone='Europe/London', start_date=date, end_date=date)
+        day = trip['days'][0]
+        day['date'] = date
+        day['blocks'][0].update(start='00:15', end='00:45')
+        day['blocks'][1].update(start='02:15', end='03:15')
+        trip['legs'][0].update(duration_minutes=duration, source_url='https://example.org/route',
+                               verified_at=date)
+        return trip
+
+    def test_transfer_uses_elapsed_minutes_across_clock_change(self):
+        for date, elapsed in [('2026-03-29', 30), ('2026-10-25', 150)]:
+            with self.subTest(date=date):
+                trip = self.transition_trip(date, elapsed)
+                module.verify(trip)
+                trip['legs'][0]['duration_minutes'] += 1
+                with self.assertRaisesRegex(ValueError, 'exceeds time'):
+                    module.verify(trip)
+
+    def test_v1_wall_times_must_identify_one_instant(self):
+        for date, problem in [('2026-03-29', 'nonexistent'), ('2026-10-25', 'ambiguous')]:
+            with self.subTest(date=date):
+                trip = self.transition_trip(date, 1)
+                trip['days'][0]['blocks'][0]['end'] = '01:15'
+                with self.assertRaisesRegex(ValueError, problem):
+                    module.verify(trip)
+
     def test_sourced_geometry_is_retained_not_invented(self):
         trip = self.sample()
         trip['legs'][0].update(duration_minutes=35, source_url='https://example.org/routing',
             verified_at='2026-11-01', route_geometry={'type':'LineString','coordinates':[[65,40],[65.01,40.01]]})
         with tempfile.TemporaryDirectory() as td:
             self.assertEqual(module.render(trip,pathlib.Path(td)), (2,0,2,1))
-            geom = json.loads((pathlib.Path(td)/'verified_routes.geojson').read_text())['features'][0]['geometry']
+            geom = json.loads((pathlib.Path(td)/'verified_routes.geojson').read_text(encoding='utf-8'))['features'][0]['geometry']
             self.assertEqual(geom,trip['legs'][0]['route_geometry'])
 
     def test_location_marked_verified_needs_source(self):

@@ -45,7 +45,7 @@ Read [cut structures and style families](references/style-and-cutting.md) when c
 Only generate or edit images when the user asks for visual outputs and a suitable tool is available. If none exists, provide a prompt and shooting plan rather than claiming pictures were generated.
 
 - **Discovery:** One fixed frontal image, individual edits changing hairstyle only, and a labelled comparison sheet assembled after reviewing the images. Compare different cuts, not changing facial geometry or lighting.
-- **Shortlist:** Add matched left/right oblique and profiles where useful. For a final barber package, use the seven-view convention in [photo standards](references/photo-standards.md). A synthetic view of an unseen side/back is illustrative, not measured evidence.
+- **Shortlist:** Add matched left/right oblique and profiles where useful. For a barber brief, choose angles that show the agreed cut. The [photo standards](references/photo-standards.md) describe a seven-view option for a full visual package. A synthetic view of an unseen side/back is illustrative, not measured evidence.
 - **Image discipline:** Keep the person's face, colour, camera perspective, expression and clothing as fixed as tools permit. Use source images for each actual angle when available; do not flip anatomical left/right. Don't put fine technical labels inside a generated photo if accuracy is critical—annotate and verify separately.
 - **Review:** Reject variants with changed identity, contradictory lengths/taper heights, wrong angle names, a high fade when low taper was requested, or impossible crown/part continuity.
 

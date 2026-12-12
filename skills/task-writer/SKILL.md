@@ -82,7 +82,7 @@ small tasks. Follow an explicit format request or a required repository template
 The [dinner example](references/everyday-example.md) illustrates a request
 for a single paragraph.
 
-Use these five sections in order:
+For the default Markdown brief, use these five sections in order:
 
 1. **Motivation** — Give the background needed to understand why this work
    matters and to whom. One sentence can suffice.

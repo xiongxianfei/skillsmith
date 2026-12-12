@@ -20,7 +20,7 @@ The three HTML documents are self-contained (inline CSS, no CDN). They remain re
 
 ## Validation boundaries
 
-Validator checks input schema essentials, IANA zone, date/time formatting, sorted/nonoverlapping blocks, unique IDs, place references, coordinate ranges, sourced geometry/metrics and whether sourced durations fit the available transfer interval. It **cannot** independently confirm a restaurant opening time, route reliability, flight arrival, venue accessibility, or the truth of an external source. A `valid=true` file means **structurally consistent**, not **booked** or **all assumptions verified**.
+Validator checks input schema essentials, IANA zone, unique local clock times, sorted/nonoverlapping blocks, unique IDs, place references, coordinate ranges, sourced geometry/metrics and whether sourced durations fit the elapsed transfer interval across clock changes. It **cannot** independently confirm a restaurant opening time, route reliability, flight arrival, venue accessibility, or the truth of an external source. A `valid=true` file means **structurally consistent**, not **booked** or **all assumptions verified**.
 
 Before releasing a plan, confirm critical opening hours, reservations, local travel and traveler constraints with sources. If tools are absent, give readable text and structured data plus explicit omissions.
 
@@ -29,6 +29,6 @@ Before releasing a plan, confirm critical opening hours, reservations, local tra
 - Unknown or ambiguous location → not mapped; still listed in unlocated report.
 - Two research records for the same market → one selected physical pin.
 - No routing service → empty `verified_routes.geojson`, no invented time.
-- Verified journey longer than calendar gap → reject plan.
+- Verified journey longer than the elapsed gap → reject plan.
 - Schedule change → regenerate timeline/guide/infographic from revised canonical JSON, never edit outputs separately.
 - Booking pending → display pending, never confirmed.

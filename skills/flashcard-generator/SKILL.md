@@ -1,149 +1,22 @@
 ---
 name: flashcard-generator
-description: >
-  Flashcard generator that creates source-grounded, spaced-repetition-ready cards with learning objectives, atomic prompts, explanations, tags, and canonical JSON. Use for Anki cards, cloze deletions, memory prompts, durable recall practice, and retention cards from notes, documents, code, papers, courses, or project material.
+description: Turn supplied material into atomic flashcards for spaced repetition. Use for recall prompts, Anki imports, cloze deletions and decks with source references.
 ---
 
-## Input
+# Flashcard generator
 
-$ARGUMENTS
+Identify the learner, goal and source. If the requested source is missing or unreadable, ask for it before generating cards. Extract the learning objectives and map the facts, distinctions, procedures and prerequisites worth remembering. By default, aim for 15–30 useful cards for a general professional learner. Return fewer when the source supports fewer distinct ideas.
 
-## Core Standard
+## Design each card
 
-Create high-quality flashcards for durable recall from the user's supplied source material. Do not merely summarize the source. Decide what is worth remembering, what must be understood first, what the smallest testable idea is, and what context prevents orphan facts.
+- Test one idea per prompt and give enough context to recover the intended answer. Use basic recall, contrast, cloze, procedure, failure-mode or example/non-example cards according to what must be remembered. Use reverse cards only when recall in both directions matters.
+- Use the supplied source as the factual base. Keep the source reference for each card in the canonical deck. In an export, include it only in a requested or mapped field. Use `inferred` for clearly marked extensions only when requested. Set `quality_checks.source_grounded` to false for inferred material. Do not promise a high-stakes learning outcome.
+- Check answerability, atomicity, duplicate prompts and retrieval value. Revise or drop weak cards. Consult the [card quality guide](references/card-quality.md) for card types and rewrite criteria.
 
-Use the user's supplied source as the factual base. Mark inferred or external context explicitly when the user asks for related facts beyond the source. Avoid unsupported details.
+## Deliver the deck
 
-Use local references when useful:
+By default, return a Markdown deck summary, learning objectives, compact knowledge map and card table, with canonical JSON following the [deck schema](schemas/flashcard.schema.json). Keep IDs, types, answers, source references and tags consistent between representations. Follow an explicit format-only request directly.
 
-- `references/learning-design.md` for shared learning-design principles.
-- `references/card-quality.md` for flashcard-specific quality checks.
-- `schemas/flashcard.schema.json` as the reference contract for canonical JSON. The schema is documentation only; do not claim executable validation.
+For Anki text import, produce UTF-8 records with the same number of fields in each row. Use actual tab separators for TSV, quote fields containing delimiters, line breaks or quotes, and double embedded quotes. Keep a cloze deletion on one line or use `<br>` within it with HTML import enabled. For a Basic note, map the first two fields to Front and Back. For a Cloze note, use Text with `{{c1::hidden text}}` and an optional Extra field. Tags, when requested, go in a separate space-separated tags field. Group by note type in separate imports unless the user has configured a note-type field. Omit ordinary column headers and Markdown decoration from import data.
 
-In canonical JSON, use `"source"` when the item is grounded directly in supplied material. Use `"inferred"` only when the user requested related or external context and the inference is clearly marked.
-
-## Workflow
-
-1. Identify learner goal, audience, source material, desired card count, difficulty, and requested export format when provided.
-2. Extract learning objectives before writing cards.
-3. Build a compact knowledge map:
-   - facts;
-   - concepts;
-   - procedures;
-   - distinctions;
-   - examples and non-examples;
-   - prerequisites;
-   - common misconceptions.
-4. Select only knowledge worth retaining.
-5. Generate candidate cards using appropriate types:
-   - basic Q/A;
-   - cloze;
-   - bidirectional;
-   - contrast;
-   - example-non-example;
-   - procedure;
-   - failure-mode.
-6. Validate each card for atomicity, source grounding, answerability, specificity, context, duplicate handling, and usefulness.
-7. Rewrite or drop failed cards before returning the final deck.
-8. Provide the requested export format when requested and feasible from portable text.
-
-Default assumptions when the user does not specify:
-
-- Audience: general professional learner.
-- Goal: durable understanding and recall.
-- Count: 15-30 cards, or fewer when the source cannot support that many useful cards.
-- Difficulty: mixed, weighted toward useful retrieval.
-- Output: Markdown plus canonical JSON.
-- Source grounding: required for factual cards.
-
-## Quality Rules
-
-- One card tests one idea.
-- Prefer retrieval over recognition when practical.
-- Avoid broad prompts such as "Explain OAuth."
-- Avoid trivia unless the user requests trivia.
-- Do not create cards that are technically true but not worth reviewing.
-- Merge near-duplicates unless bidirectional recall is intentional.
-- Include enough context for project-specific or ambiguous terms.
-- Cloze cards need enough surrounding context to be answerable.
-- If the source is too thin for the requested count or difficulty, say so and produce only supportable cards.
-
-## Combined Flashcard And Quiz Requests
-
-If another skill can handle the quiz, keep this skill focused on flashcards and let the quiz skill provide its section.
-
-If only this skill is active, use this compact fallback:
-
-1. Extract shared learning objectives and one compact knowledge map.
-2. Produce flashcards using this skill's full output contract.
-3. Produce a compact quiz fallback section with a quiz blueprint, 3-5 diagnostic questions, answer key and rationales, and a separate quiz JSON payload.
-4. Keep the flashcard and quiz sections and JSON payloads separate.
-5. Do not create a merged study-artifacts schema.
-
-## Source Boundaries
-
-When source material is provided:
-
-- Ground factual prompts and answers in that source.
-- Mark external or inferred context as `inferred`.
-- Do not present inferred or general background facts as source-grounded.
-- Do not hide missing context inside the answer.
-- Do not provide medical, legal, financial, or high-stakes exam-prep guarantees.
-
-## Output Format
-
-Use concise Markdown-compatible plain text. No emoji.
-
-**Deck summary**
-<purpose, audience, source scope, count, and export notes>
-
-**Learning objectives**
-1. <objective>
-2. <objective>
-
-**Knowledge map**
-- Facts: <items>
-- Concepts: <items>
-- Procedures: <items or none>
-- Distinctions: <items>
-- Examples/non-examples: <items or none>
-- Misconceptions: <items or none>
-- Prerequisites: <items or none>
-
-**Cards**
-| ID | Type | Prompt | Answer | Source | Tags | Notes |
-| --- | --- | --- | --- | --- | --- | --- |
-| F1 | <type> | <atomic prompt> | <answer> | <source/inferred> | <tags> | <explanation or quality note> |
-
-**Canonical JSON**
-```json
-{
-  "deck_title": "<title>",
-  "audience": "<audience>",
-  "source_scope": "<source summary>",
-  "learning_objectives": ["<objective>"],
-  "cards": [
-    {
-      "id": "F1",
-      "type": "basic",
-      "prompt": "<atomic prompt>",
-      "answer": "<answer>",
-      "source": {"kind": "source", "reference": "<source location or summary>"},
-      "tags": ["<tag>"],
-      "notes": "<explanation>",
-      "quality_checks": {
-        "atomic": true,
-        "answerable": true,
-        "source_grounded": true,
-        "useful": true
-      }
-    }
-  ]
-}
-```
-
-**Requested export**
-<Markdown, CSV, TSV, Anki-oriented text, or "Not requested">
-
-**Quality check**
-<one concise line confirming source grounding, atomicity, duplicate handling, and unsupported inference handling>
+For a combined flashcard and quiz request, extract objectives once and keep each deliverable and JSON payload separate. Use a companion quiz skill when available. When installed alone, provide a compact quiz blueprint, 3–5 diagnostic questions (or fewer for a thin source), an answer key and rationales. For interactive practice, show the question first and defer its answer until the learner attempts it or requests the key. Withhold cards that would reveal answers to pending questions. Honor a request for flashcards at the end of the entire quiz.

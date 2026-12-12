@@ -6,10 +6,10 @@ Use these attributes and options as starting points. Suggest importance weights 
 |---|---|
 | Layout | Full-size / TKL (87 keys) / 75% / 65% / 60% |
 | Switch type | Linear / Tactile / Clicky |
-| Actuation force | <40 gf / 40-50 gf / 51-60 gf / >60 gf |
+| Actuation force | <40 gf / 40–50 gf / >50–60 gf / >60 gf |
 | Travel | <3.5 mm / 3.5-4 mm / >4 mm |
 | Typing feel and sound | Quiet and damped / Medium / Loud and clacky |
-| Key height (with angle) | <=30 mm / 31-35 mm / 36-40 mm / >40 mm |
+| Key height (with angle) | <=30 mm / >30–35 mm / >35–40 mm / >40 mm |
 | Keycap material | PBT / ABS / Other |
 | Connection | Wired / 2.4 GHz / Bluetooth / Wired + 2.4 GHz + Bluetooth |
 | Polling rate | <1000 Hz / 1000 Hz / >1000 Hz |

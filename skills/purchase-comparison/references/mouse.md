@@ -4,10 +4,10 @@ Use these attributes and options as starting points. Suggest importance weights 
 
 | Attribute | Options |
 |---|---|
-| Length | Ranges, for example <118 / 118-121 / 122-128 / >128 mm (adjust to hand size) |
+| Length | Ranges, for example <118 / 118–121 / >121–128 / >128 mm (adjust to hand size) |
 | Width | <62 / 62-66 / >66 mm |
-| Height | <=37 / 38-39 / 40-42 / >42 mm |
-| Weight | <50 / 50-60 / 61-70 / 71-80 / >80 g |
+| Height | <=37 / >37–39 / >39–42 / >42 mm |
+| Weight | <50 / 50–60 / >60–70 / >70–80 / >80 g |
 | Shape | Symmetrical / Ergonomic right-handed / Ergonomic left-handed |
 | Hump position | Rear / Middle / Front |
 | Side grip | Smooth / Light texture / Grooves or rubber panels |
@@ -15,8 +15,8 @@ Use these attributes and options as starting points. Suggest importance weights 
 | Click force | <55 gf / 55-70 gf / >70 gf |
 | Sensor | Current flagship / Mid-range / Older |
 | Connection | Wired / 2.4 GHz / Bluetooth / 2.4 GHz + Bluetooth |
-| Polling rate | <=1000 Hz / 2000-4000 Hz / 8000 Hz |
-| Battery | <60 h / 60-100 h / >100 h (blank for wired) |
+| Polling rate | <=1000 Hz / >1000–4000 Hz / >4000 Hz |
+| Battery | Wired only (no battery needed) / <60 h / 60–100 h / >100 h |
 | Material | Matte plastic / Coated / Rubberised |
 | Price | Ranges set by the user's budget |
 | Reviews | Rating bands plus a minimum review count |
