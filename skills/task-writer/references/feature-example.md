@@ -1,3 +1,11 @@
+**Conclusion shown in chat before the brief**
+
+> You clarified that reconciliation covers the whole filtered month. That
+> rules out the earlier idea of exporting just the current page. I recommend
+> reusing the history query before pagination so the file respects the same
+> filters, sort order and access rules. This can produce larger downloads.
+> XLSX came up as a suggestion. I recommend keeping this task to CSV.
+
 # Export filtered history to CSV
 
 ## Motivation
@@ -46,8 +54,7 @@ different account.
   are absent.
 - Filter to April and export. Expect the same header and zero data rows.
 
-**Status shown to the requester with the complete brief.** Pending implementation
-and verification.
+**Review in chat.** Do you approve this recommendation and task for execution?
 
 ### Illustrative handoff after verification
 

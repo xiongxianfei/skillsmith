@@ -1,9 +1,9 @@
 ---
 name: task-writer
 description: >
-  Write and revise task briefs that explain the intended outcome, why it
-  matters, which principles guide decisions, and how to carry out the work
-  and verify the result.
+  Write or revise a task brief, including when the user wants to turn a
+  discussion into a plan for approval. Explain the goal, why it matters,
+  how to approach the work and how to verify it.
 ---
 
 # Task Writer
@@ -14,25 +14,48 @@ can verify afterward.
 
 ## Workflow
 
-1. **Draft.** Read the request, prior decisions and source materials. If a
-   missing decision would change what the user accepts, ask a focused question.
-   If two interpretations fit, frame that question around a case where their
-   results differ.
+1. **Draft.** Read the request, prior decisions and source materials. When
+   turning a discussion into a task, [conclude it first](#conclude-a-discussion).
+   For an ordinary brief, ask a focused question if a missing decision would
+   change what the user accepts. If two interpretations fit, frame the
+   question around a case where their results differ.
    Write the complete brief using the [applicable format](#choose-the-format).
 2. **Show and review.** Present the full brief in chat in the user's language.
    If the user requests changes, show the complete revised brief. If they ask
-   to save a draft, save it with execution pending. End the turn for review
-   unless they explicitly asked to proceed immediately after seeing the brief.
+   to save a draft, save it with execution pending. End the turn for review.
+   For an ordinary brief, proceed immediately after showing it only if the
+   user explicitly requested that.
 3. **Save and execute.** Once the user authorizes execution, save the reviewed
    brief at the [task file location](#task-filenames), updating any existing
    draft in place. Confirm the file exists before the first implementation
-   action, then carry out the task.
+   action, then apply the agreed changes consistently across affected
+   components. Preserve unrelated work.
 4. **Verify and record.** Run the checks agreed in the brief. Update the same
    task file with [what happened](#record-the-result), including consequential
    deviations, checks still pending, and unresolved work.
 
 For work already completed, start from the existing brief and evidence at
 step 4.
+
+## Conclude a discussion
+
+When the user asks for a task based on the discussion or explicitly invokes
+this skill to conclude it, present a short conclusion in chat immediately
+before the complete brief, in the same reply.
+
+- Start from the user's objective and constraints. Apply later corrections.
+  Distinguish agreed decisions from suggestions, rejected or superseded
+  options, and open questions. Resolve conflicts where the evidence allows.
+- Recommend one way forward. Explain why it fits, the main trade-off and
+  any uncertainty that could change the decision. Put your recommendation
+  up for review with the brief. Ask a separate question first only when
+  the answer is needed to draft a useful proposal.
+- Trace the change through affected components, dependencies, documentation
+  and workflows. Put the relevant decisions, reasons and checks in the
+  existing brief sections so the task stands on its own.
+
+Wait for the user to approve the proposed conclusion and brief after seeing
+them. An earlier request to proceed does not approve this proposal.
 
 ## Write the first draft
 
@@ -74,6 +97,11 @@ reason alongside the instruction if it helps someone apply or revisit it.
 If an acceptance criterion changes during execution, record what changed and
 why so the original expectation stays visible. Leave a consequential open
 question visible until someone settles it.
+
+If new evidence invalidates the approved approach, pause the affected work.
+Explain what changed, present the revised recommendation and complete brief,
+and wait for approval before resuming. Continue routine fixes within the
+approved scope.
 
 ## Choose the format
 
