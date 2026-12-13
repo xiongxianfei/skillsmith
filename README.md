@@ -9,8 +9,10 @@ Skillsmith is a collection of AI skills for writing, learning, travel, productiv
 
 | Skill | Claude Command | Description |
 |-------|---------------|-------------|
+| [challenge-me](skills/challenge-me/SKILL.md) | `/challenge-me` | Test an assumption, pause for one question, then use your reply to refine the problem and answer it |
 | [start-of-work](skills/start-of-work/SKILL.md) | `/start-of-work` | Clarify goals and unknowns, compare approaches, and plan a concrete first action before starting work |
 | [task-writer](skills/task-writer/SKILL.md) | `/task-writer` | Write task briefs that explain why the work matters, what guides the approach, and how to verify the result |
+| [teach-me](skills/teach-me/SKILL.md) | `/teach-me` | Learn how to repeat a completed task, why the key step worked and how to check your result |
 | [blog-publisher](skills/blog-publisher/SKILL.md) | `/blog-publisher` | Evidence-grounded posts for existing Git-backed blogs, with explicit drafts, authorized publication, repository-aware validation and live verification |
 | [purchase-comparison](skills/purchase-comparison/SKILL.md) | `/purchase-comparison` | Personalized purchase frameworks with suggested importance weights and option suitability scores, adjustable preferences, optional evidence-based product comparison and conditional spreadsheets |
 | [trip-expense-tracker](skills/trip-expense-tracker/SKILL.md) | `/trip-expense-tracker` | Multi-currency trip expense workbooks with separate cash and card costs, exchange fees, reimbursements and configurable base-currency summaries |
@@ -47,11 +49,19 @@ Download a complete skill folder from `skills/` and place it in your host’s sk
 
 If migrating from `email-drafter`, remove its old skill folder and use `/email-writer`. Emails follow the requested language. The default draft includes a brief strategy note. Ask for email only to omit commentary, or request a translation.
 
+### Two ways to learn from a task
+
+Use `challenge-me` before you settle on an approach. For example, if you want a quiz to measure onboarding, the agent might ask what a new teammate should be able to do in their first week. It waits for your reply before suggesting how to measure that outcome.
+
+Use `teach-me` after a task to learn the method. With no arguments it uses the most recent substantive task in the conversation. You can also name a specific step. In Codex, try `$challenge-me` or `$teach-me`.
+
 ### Claude Code
 
 Invoke by slash command, passing your text as the argument:
 
 ```
+/challenge-me  I want a quiz to measure onboarding. How should I design it?
+/teach-me  Show me how to check the totals in the spreadsheet we just finished.
 /task-writer  Write a task to plan three vegetarian dinners for two, each under 30 minutes, with one shopping list.
 /editor  Please polish this text for me.
 /editor  Correct this paragraph and explain the two most useful linguistic patterns.

@@ -25,7 +25,9 @@ Use [OpenAI skill guidance](https://learn.chatgpt.com/docs/build-skills) and [An
 
 - Keep essential meaning understandable and canonical knowledge in one place. Add context that helps decisions; load supporting resources only when needed.
 - Prioritize useful reader outcomes and causal explanations over polish or memorization. State assumptions, mechanisms, boundaries and trade-offs.
-- Choose the smallest sufficient change. Reuse established tools and guidance before inventing alternatives.
+- Choose the smallest sufficient change. Reuse existing skills, tools, guidance and platform features when they fit.
+- Before committing to a substantial design, look for mature projects or established practices that could change the approach. Search by the intended outcome so you can find alternatives to the proposed method.
+- Check the strongest alternative against a concrete requirement using source code, tests or primary documentation. Explain what the evidence changed or why the original approach still fits, and link the decisive sources. Scale research to the uncertainty and cost of a wrong decision. Skip external research for routine edits.
 - Fix confirmed problem classes without speculative redesign. Remove obsolete internal implementations and migrate their uses while honoring external contracts.
 - Think before acting, scale planning to risk, and clarify before irreversible or high-risk decisions.
 - Test the core outcome first, then affected contracts and regressions as risk warrants. Do not skip essential verification.
