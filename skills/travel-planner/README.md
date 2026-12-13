@@ -26,7 +26,8 @@ travel-planner/
     decision-log.md                Decisions and reversals
   scripts/
     evaluate_itineraries.py        Dependency-free deterministic WSM evaluator
-    test_evaluate.py               Unit tests
+    test_evaluate.py               Evaluator tests
+    test_verify_package.py         Standalone installation and link checks
     verify_package.py              Structural bundle QA
   examples/
     samarkand-case-study.md        Worked SOP example (not live quotes)
@@ -44,15 +45,17 @@ travel-planner/
 
 ## Run the decision evaluator offline
 
-From this directory:
+Run these commands from the `travel-planner` directory with Python 3.9 or later. Use `python3` if that is your interpreter's name.
 
 ```bash
-python3 scripts/evaluate_itineraries.py --input examples/samarkand-input.json --output /tmp/samarkand-evaluation.json
-python3 -m unittest discover -s scripts -p 'test_*.py' -v
-python3 scripts/verify_package.py
+python scripts/evaluate_itineraries.py --input examples/samarkand-input.json
+python -m unittest discover -s scripts -p "test_*.py" -v
+python scripts/verify_package.py
 ```
 
-The script never queries airlines or makes purchases. It checks structured hard-check statuses and computes known-score intervals for missing data. A final winner is generated **only** when all hard constraints have passed and all soft criteria are scored.
+The evaluator prints JSON by default. Add `--output report.json` to save it. The [expected result](examples/samarkand-evaluation.json) shows score intervals and no winner because checks are pending and reliability scores are missing. The evaluator never queries airlines or makes purchases.
+
+The package check validates metadata, required files and local Markdown links. You can install Travel Planner alone. If an optional sibling skill is present, the check also verifies links to its files.
 
 ## Operational rules
 

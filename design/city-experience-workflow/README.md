@@ -24,7 +24,9 @@ The two research skills remain independent and each produces **three default fil
 - City attractions: `attractions.json`, `attractions_checklist.csv`, `attractions_mymaps.csv`.
 - Local food and dining: `food_research.json`, `foods_checklist.csv`, `dining_venues_mymaps.csv`.
 
-Each canonical JSON contains all researched candidates, numeric or null weighted scores, independent location/menu statuses, full descriptive categories, stable entity/place IDs and sources; the other two files are derived. Existing scoring CLI, direct GeoJSON/My Maps exporters and location-review reports remain available **on request**, with their established flags and output formats unchanged. The itinerary builder reads these two canonical JSONs directly; no separate research package manifests, checksums, workbook or handoff files are required. This narrows the default user experience without restricting the research inventory or retiring proven map exports. File-producing hosts should run the bundled stdlib generators; unsupported file generation must be reported as partial rather than claimed successful.
+Each canonical JSON contains all researched candidates, numeric or null weighted scores, independent location/menu statuses, full descriptive categories, stable entity/place IDs and sources. The other two files are derived. The builder [normalizes selected research records](../../skills/city-itinerary-builder/references/input-contract.md#from-research-json-to-itinerary-places) into the itinerary before rendering. This keeps trip choices separate from the original rankings without a separate handoff package.
+
+The scoring CLI, GeoJSON/My Maps exporters and location-review reports remain available **on request** with their existing flags and formats. File-producing hosts should run the bundled standard-library generators and report unavailable outputs as partial results.
 
 ## Boundary and context
 

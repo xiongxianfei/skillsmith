@@ -28,10 +28,10 @@ Do **not** infer any real airline operations, flight numbers, aircraft assignmen
 
 ## Deterministic evaluator
 
-Run from the skill folder:
+Run the [offline evaluator](../README.md#run-the-decision-evaluator-offline) from the skill folder.
 
 ```bash
-python3 scripts/evaluate_itineraries.py --input examples/samarkand-input.json --output /tmp/samarkand-evaluation.json
+python scripts/evaluate_itineraries.py --input examples/samarkand-input.json
 ```
 
 The output has score bounds because reliability evidence is intentionally absent; it must **not** declare a winner while hard constraints are pending. Compare with [samarkand-evaluation.json](samarkand-evaluation.json).

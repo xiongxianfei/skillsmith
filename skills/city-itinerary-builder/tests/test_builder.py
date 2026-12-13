@@ -1,6 +1,6 @@
 """Focused contract tests for the portable itinerary builder.
 
-Run from any working directory: python -m unittest discover -s tests -v
+From skills/city-itinerary-builder, run python -m unittest discover -s tests -v.
 """
 import copy
 import importlib.util
@@ -58,6 +58,20 @@ class TripMaterialsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'exceeds time'):
             module.verify(trip)
 
+    def test_transfer_needs_one_uninterrupted_window(self):
+        trip = self.sample()
+        leg = trip['legs'][0]
+        leg.update(duration_minutes=55, source_url='https://example.org/route', verified_at='2026-11-01')
+        # The original 10:30–11:30 gap now has 25 and 30 free minutes.
+        trip['days'][0]['blocks'].insert(1, {
+            'block_id': 'fixed', 'title': 'Appointment', 'kind': 'appointment',
+            'start': '10:55', 'end': '11:00', 'booking_status': 'confirmed',
+        })
+        with self.assertRaisesRegex(ValueError, 'exceeds time'):
+            module.verify(trip)
+        leg['duration_minutes'] = 30
+        module.verify(trip)
+
     def transition_trip(self, date, duration):
         trip = self.sample()
         trip['trip'].update(timezone='Europe/London', start_date=date, end_date=date)
@@ -101,10 +115,16 @@ class TripMaterialsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'requires coordinates and sourced'):
             module.verify(trip)
 
-    def test_no_unsupported_state_claims(self):
+    def test_rejects_unsupported_block_booking_status(self):
         trip = self.sample()
         trip['days'][0]['blocks'][0]['booking_status']='booked'
         with self.assertRaisesRegex(ValueError,'unsupported booking_status'):
+            module.verify(trip)
+
+    def test_trip_status_cannot_claim_a_booking(self):
+        trip = self.sample()
+        trip['trip']['status'] = 'booked'
+        with self.assertRaisesRegex(ValueError, r'trip\.status'):
             module.verify(trip)
 
 

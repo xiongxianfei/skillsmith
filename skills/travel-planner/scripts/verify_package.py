@@ -5,6 +5,11 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+OPTIONAL_SIBLINGS = (
+    ROOT.parent / "city-attraction-research",
+    ROOT.parent / "city-itinerary-builder",
+    ROOT.parent / "local-food-and-dining-research",
+)
 FRONTMATTER = re.compile(r'^---\n(.*?)\n---\n', re.S)
 LINK = re.compile(r'(?<!!)\[[^\]]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)')
 
@@ -27,8 +32,10 @@ def main():
         for target in LINK.findall(file.read_text(encoding="utf-8")):
             if target.startswith(("https://", "http://", "mailto:", "#", "sandbox:")):
                 continue
-            relative = target.split("#", 1)[0]
-            if relative and not (file.parent / relative).resolve().is_file():
+            path = (file.parent / target.split("#", 1)[0]).resolve()
+            if any(sibling in path.parents and not sibling.exists() for sibling in OPTIONAL_SIBLINGS):
+                continue
+            if not path.is_file():
                 errors.append(f"{file.relative_to(ROOT)}: missing link target {target}")
     required = [
         "README.md", "SOP.md", "references/sop.md", "references/scoring.md",

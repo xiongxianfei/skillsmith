@@ -5,6 +5,8 @@
 
 Skillsmith is a collection of AI skills for writing, learning, travel, productivity, and other everyday tasks.
 
+Choose a skill below, see [how to use it](#usage) or [make your first contribution](#contributing).
+
 ## Skills
 
 | Skill | Claude Command | Description |
@@ -13,6 +15,7 @@ Skillsmith is a collection of AI skills for writing, learning, travel, productiv
 | [start-of-work](skills/start-of-work/SKILL.md) | `/start-of-work` | Clarify goals and unknowns, compare approaches, and plan a concrete first action before starting work |
 | [step-back](skills/step-back/SKILL.md) | `/step-back` | Reconsider a stalled approach and find a small test that distinguishes the alternatives |
 | [task-writer](skills/task-writer/SKILL.md) | `/task-writer` | Write a task brief or turn a discussion into a recommendation and a verifiable task for approval |
+| [project-docs](skills/project-docs/SKILL.md) | `/project-docs` | Initialize, audit or simplify project documentation and the checks that protect important behavior |
 | [handoff](skills/handoff/SKILL.md) | `/handoff` | Preserve decisions, reasons and open questions so another person or agent can pick up the discussion |
 | [wrap-up](skills/wrap-up/SKILL.md) | `/wrap-up` | Check project work across sessions, identify unfinished commitments and prepare for the next day |
 | [teach-me](skills/teach-me/SKILL.md) | `/teach-me` | Learn how to repeat a completed task, why the key step worked and how to check your result |
@@ -25,7 +28,7 @@ Skillsmith is a collection of AI skills for writing, learning, travel, productiv
 | [architecture-overview](skills/architecture-overview/SKILL.md) | `/architecture-overview` | Architecture overviews for software, AI skills and structured projects, with a Mermaid graph and matching responsibility and component tables |
 | [c4-architecture](skills/c4-architecture/SKILL.md) | `/c4-architecture` | Public D2/C4 architecture skill for AI-generated, Git-reviewed system context, container and dynamic views; includes example models and validation helpers |
 | [travel-planner](skills/travel-planner/SKILL.md) | `/travel-planner` | Constraint-aware travel planning: cross-platform flight and hotel comparisons, MCDA scoring, transport, experiences, approval gates and predeparture audits |
-| [city-attraction-research](skills/city-attraction-research/SKILL.md) | `/city-attraction-research` | Evidence-grounded attraction rankings, comprehensive checklists, optional native pin maps, and Google My Maps CSV/GeoJSON exports |
+| [city-attraction-research](skills/city-attraction-research/SKILL.md) | `/city-attraction-research` | Ranked attraction checklists, optional native pin maps, Google My Maps CSV and optional GeoJSON for compatible viewers |
 | [local-food-and-dining-research](skills/local-food-and-dining-research/SKILL.md) | `/local-food-and-dining-research` | Ranked foods and drinks, dish-specific venue matches, optional native venue maps, and Google My Maps venue CSV exports |
 | [city-itinerary-builder](skills/city-itinerary-builder/SKILL.md) | `/city-itinerary-builder` | Turn city attractions, foods, arrival arrangements and preferences into feasible daily itineraries, route data, timelines, printable guides and navigation checklists |
 | [travel-storytelling-guide](skills/travel-storytelling-guide/SKILL.md) | `/travel-storytelling-guide` | Sourced attraction and food stories for pre-trip reading and on-location commentary; shared evidence, explicit uncertainty and optional reusable scripts |
@@ -68,9 +71,17 @@ Use these Codex prompts independently, depending on what you need.
 - **Continue in another chat.** `$handoff Capture our decisions, reasons and open questions for a fresh chat.` The record includes a prompt for resuming there. Suggestions stay separate from authorized work.
 - **Finish the day.** `$wrap-up Check what we finished across sessions and where to resume tomorrow.` A review alone leaves files unchanged. Request cleanup explicitly if you want the agent to remove confirmed temporary files.
 
+### Project documentation
+
+Invoke `project-docs` explicitly in Codex. Choose the operation that fits the work.
+
+- `$project-docs initialize` fills gaps a new contributor would encounter when getting started.
+- `$project-docs audit` reports stale guidance, duplication and gaps in verification without changing files.
+- `$project-docs improve` applies scoped improvements. For example, ask it to consolidate repeated export instructions and check that the tests still cover empty and multi-page exports.
+
 ### Claude Code
 
-Invoke by slash command, passing your text as the argument:
+Invoke a skill by slash command. If an example refers to a menu, note or chapter, paste or attach that material with the request.
 
 ```
 /challenge-me  I want a quiz to measure onboarding. How should I design it?
@@ -78,10 +89,11 @@ Invoke by slash command, passing your text as the argument:
 /teach-me  Show me how to check the totals in the spreadsheet we just finished.
 /task-writer  Write a task to plan three vegetarian dinners for two, each under 30 minutes, with one shopping list.
 /task-writer  Conclude our discussion.
+/project-docs  Audit the setup guide against the build scripts and tests.
 /handoff  Prepare a decision record and a prompt for the next chat.
 /wrap-up  Review today's work across available sessions and tell me what remains open.
-/editor  Please polish this text for me.
-/editor  Correct this paragraph and explain the two most useful linguistic patterns.
+/editor  Please polish “The report are ready for review.”
+/editor  Correct the attached paragraph and explain the two most useful linguistic patterns.
 /vocabulary-mastery  record — complete English reference, then a separate complete Simplified Chinese reference, each with ten linguistic dimensions.
 /restaurant-menu-advisor  Here's the menu. What should I order if I want something filling under $25?
 /flashcard-generator  Turn this onboarding note into Anki-ready flashcards.
@@ -94,7 +106,7 @@ Invoke by slash command, passing your text as the argument:
 /eyeglasses-selection  Compare everyday frame styles and explain which choices need in-person fitting.
 ```
 
-Or just describe what you want in natural language — Claude auto-invokes the right skill based on context.
+You can also describe the task in natural language and let Claude choose a skill.
 
 #### Learning artifact examples
 
@@ -222,11 +234,11 @@ Best for: landlord communication, formal letters, official correspondence with R
 
 ## Contributing
 
-Follow [AGENTS.md](AGENTS.md) for contribution and validation instructions. Describe the intended change, run the relevant checks, and open a PR to `main`.
+1. Read the [working rules](AGENTS.md#working-rules). Before a substantive behavior change, describe the intended outcome and an example in the issue or PR.
+2. Edit `skills/<skill-name>/SKILL.md`. See [challenge-me](skills/challenge-me/SKILL.md) for a small example. Its YAML header gives the skill's `name` (matching the folder) and a `description` of when to use it. The instructions follow the header.
+3. Follow the [validation and delivery steps](AGENTS.md#validation-and-delivery). To check behavior, try your example with the edited skill in the intended host. For instance, `challenge-me` should ask one question and wait for a reply before giving advice. Use the [PR template](.github/pull_request_template.md) to report results and skipped checks.
 
-- [OpenAI skill guidance](https://learn.chatgpt.com/docs/build-skills) and [Anthropic authoring guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices): skill structure and authoring practices. Apply host-specific guidance to the intended host.
-- [Architecture guide](design/README.md): skill mechanisms, dependencies and design decisions, with inline Mermaid diagrams where useful.
-- [Agent instructions](AGENTS.md): repository ownership, structure and engineering principles.
+For host-specific authoring guidance, see [AGENTS.md](AGENTS.md#guidance-and-ownership). For the reasoning behind a skill's design, start with the [architecture guide](design/README.md).
 
 ## License
 

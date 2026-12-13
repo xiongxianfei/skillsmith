@@ -23,3 +23,12 @@ jobs:
 
       - name: Run skill validation
         run: python tests/validate_skills.py
+
+      - name: Check the catalog and repository behavior
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Check city itineraries
+        run: python -m unittest discover -s skills/city-itinerary-builder/tests -p 'test_*.py' -v
+
+      - name: Check travel scoring and packaging
+        run: python -m unittest discover -s skills/travel-planner/scripts -p 'test_*.py' -v

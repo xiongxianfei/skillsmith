@@ -9,7 +9,7 @@ import html
 import json
 import re
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -57,6 +57,17 @@ def coords_ok(lat, lon):
             and -90 <= lat <= 90 and -180 <= lon <= 180)
 
 
+def longest_transfer_minutes(start, end, intervening):
+    """Find the longest continuous opening in an ordered UTC timeline."""
+    longest = timedelta()
+    for _, begin, finish, block in intervening:
+        if block['kind'] == 'transfer' or block.get('state') == 'skipped':
+            continue
+        longest = max(longest, begin - start)
+        start = finish
+    return max(longest, end - start).total_seconds() / 60
+
+
 def verify(data):
     if data.get('version') != '1.0':
         fail('version must equal 1.0')
@@ -64,6 +75,8 @@ def verify(data):
     for key in ('id', 'city', 'country', 'timezone'):
         if not isinstance(trip.get(key), str) or not trip[key].strip():
             fail(f'trip.{key} is required')
+    if trip.get('status', 'draft') not in ('draft', 'reviewed', 'final_plan'):
+        fail('trip.status must be draft, reviewed or final_plan')
     try:
         zone = ZoneInfo(trip['timezone'])
     except (ZoneInfoNotFoundError, ValueError):
@@ -97,7 +110,8 @@ def verify(data):
 
     if not data['days']:
         fail('days must contain at least one planned day')
-    blocks = {}
+    block_index = {}
+    timeline = []
     seen_dates = set()
     for day in data['days']:
         d = iso(day.get('date'), 'day.date')
@@ -111,7 +125,7 @@ def verify(data):
         prev = None
         for block in day['blocks']:
             bid = block.get('block_id')
-            if not isinstance(bid, str) or not bid or bid in blocks:
+            if not isinstance(bid, str) or not bid or bid in block_index:
                 fail(f'day {d}: duplicate or missing block_id')
             a = utc_instant(d, block.get('start'), zone, f'block {bid} start')
             b = utc_instant(d, block.get('end'), zone, f'block {bid} end')
@@ -130,14 +144,16 @@ def verify(data):
                 fail(f'block {bid}: title is required')
             if block.get('place_id') is not None and block['place_id'] not in places:
                 fail(f'block {bid}: unknown place_id')
-            blocks[bid] = (d, a, b, block)
+            block_index[bid] = len(timeline)
+            timeline.append((d, a, b, block))
 
     for n, leg in enumerate(data.get('legs', []), 1):
         first, second = leg.get('from_block_id'), leg.get('to_block_id')
-        if first not in blocks or second not in blocks or first == second:
+        if first not in block_index or second not in block_index or first == second:
             fail(f'leg {n}: unknown or identical block endpoint')
-        d1, _, end1, _ = blocks[first]
-        d2, start2, _, _ = blocks[second]
+        i, j = block_index[first], block_index[second]
+        d1, _, end1, _ = timeline[i]
+        d2, start2, _, _ = timeline[j]
         if d1 != d2 or start2 < end1:
             fail(f'leg {n}: endpoints must be nonoverlapping blocks on same day')
         if leg.get('mode') not in {'walking', 'driving', 'cycling', 'transit', 'other'}:
@@ -150,8 +166,11 @@ def verify(data):
         if any(v is not None for v in (dur, dist, geom)):
             if not (leg.get('source_url') and leg.get('verified_at')):
                 fail(f'leg {n}: metrics or route geometry require source_url and verified_at')
-        if dur is not None and dur > (start2 - end1).total_seconds() / 60:
-            fail(f'leg {n}: sourced journey exceeds time between blocks')
+        if dur is not None:
+            available = longest_transfer_minutes(end1, start2, timeline[i + 1:j])
+            if dur > available:
+                fail(f'leg {n}: sourced journey exceeds time available between {first} and {second} '
+                     f'({dur} minutes needed, {available:g} uninterrupted). Reschedule or reroute.')
         if geom is not None:
             if not isinstance(geom, dict) or geom.get('type') != 'LineString':
                 fail(f'leg {n}: route_geometry must be a LineString')
