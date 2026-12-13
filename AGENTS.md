@@ -40,7 +40,7 @@ From the repository root, use Python 3.12 to match [CI](.github/workflows/valida
 python tests/validate_skills.py
 ```
 
-A successful run reports that all skills passed metadata checks. CI runs this check on pushes and PRs to `main`. Repository policy requires fixing errors before merging.
+A successful run reports that all skills passed metadata checks. On pushes and PRs to `main`, CI also runs the functional suites below, including the catalog test. Repository policy requires fixing errors before merging.
 
 When adding, removing or renaming a skill, update the [README catalog](README.md#skills). The [catalog test](tests/test_catalog.py) checks names, links and slash commands against the skill folders. Run it separately or as part of the `tests` suite.
 
@@ -54,7 +54,7 @@ Start new branches from latest `main`, using `feat/`, `fix/`, `docs/` or `improv
 
 Describe the problem, expected behavior, safety or compatibility changes, and actual validation results in the PR. Include reproduction and cause for bug fixes, and migration guidance for breaking changes. Commit, push, merge and release require applicable user authorization. Use the Bug Report and Skill Request issue templates as appropriate.
 
-Existing functional suites:
+Run the relevant suites from the repository root. The [itinerary builder](skills/city-itinerary-builder/SKILL.md#references-and-validation) needs IANA time zone data. If the system lacks it, install `tzdata` with `python -m pip install tzdata`.
 
 ```bash
 python -m unittest discover -s tests -p 'test_*.py' -v

@@ -20,15 +20,15 @@ The three HTML documents are self-contained (inline CSS, no CDN). They remain re
 
 ## Validation boundaries
 
-Validator checks input schema essentials, IANA zone, unique local clock times, sorted/nonoverlapping blocks, unique IDs, place references, coordinate ranges, sourced geometry/metrics and whether sourced durations fit the elapsed transfer interval across clock changes. It **cannot** independently confirm a restaurant opening time, route reliability, flight arrival, venue accessibility, or the truth of an external source. A `valid=true` file means **structurally consistent**, not **booked** or **all assumptions verified**.
+The validator checks planning and booking states, the IANA zone, unambiguous local times, ordered nonoverlapping blocks, unique IDs, place references, coordinate ranges and sources for geometry and metrics. Each sourced journey must fit an [uninterrupted transfer window](input-contract.md#coherence-requirements), including across clock changes.
 
-Before releasing a plan, confirm critical opening hours, reservations, local travel and traveler constraints with sources. If tools are absent, give readable text and structured data plus explicit omissions.
+`valid=true` means the plan passed structural checks. A planning status never confirms a booking. Before releasing a plan, verify opening hours, reservations, route reliability, accessibility and other traveler constraints with sources. If tools are absent, provide readable text and structured data and flag any omissions.
 
 ## Regression scenarios
 
-- Unknown or ambiguous location → not mapped; still listed in unlocated report.
+- A selected place with uncertain coordinates appears in `unlocated_places.csv` without a pin. A stop with no `place_id` stays on the checklist and has no place row.
 - Two research records for the same market → one selected physical pin.
 - No routing service → empty `verified_routes.geojson`, no invented time.
-- Verified journey longer than the elapsed gap → reject plan.
+- A fixed appointment leaves two short gaps, neither long enough for the journey → reject plan.
 - Schedule change → regenerate timeline/guide/infographic from revised canonical JSON, never edit outputs separately.
 - Booking pending → display pending, never confirmed.

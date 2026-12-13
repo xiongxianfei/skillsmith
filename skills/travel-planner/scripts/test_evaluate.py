@@ -100,8 +100,14 @@ class EvaluateTests(unittest.TestCase):
 
     def test_out_of_range_score_errors(self):
         plan = self.base()
-        plan["candidates"][0]["scores"]["comfort"] = 15
-        with self.assertRaises(mod.EvaluationError):
+        plan["candidates"][0]["scores"]["cost"] = 15
+        with self.assertRaisesRegex(mod.EvaluationError, r"scores\.cost must be in \[0, 10\]"):
+            mod.evaluate_plan(plan)
+
+    def test_score_without_weight_errors(self):
+        plan = self.base()
+        plan["candidates"][0]["scores"]["comfort"] = 7
+        with self.assertRaisesRegex(mod.EvaluationError, "criteria not in weights: comfort"):
             mod.evaluate_plan(plan)
 
 

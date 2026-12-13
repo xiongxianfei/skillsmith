@@ -28,7 +28,7 @@ Choose a skill below, see [how to use it](#usage) or [make your first contributi
 | [architecture-overview](skills/architecture-overview/SKILL.md) | `/architecture-overview` | Architecture overviews for software, AI skills and structured projects, with a Mermaid graph and matching responsibility and component tables |
 | [c4-architecture](skills/c4-architecture/SKILL.md) | `/c4-architecture` | Public D2/C4 architecture skill for AI-generated, Git-reviewed system context, container and dynamic views; includes example models and validation helpers |
 | [travel-planner](skills/travel-planner/SKILL.md) | `/travel-planner` | Constraint-aware travel planning: cross-platform flight and hotel comparisons, MCDA scoring, transport, experiences, approval gates and predeparture audits |
-| [city-attraction-research](skills/city-attraction-research/SKILL.md) | `/city-attraction-research` | Evidence-grounded attraction rankings, comprehensive checklists, optional native pin maps, and Google My Maps CSV/GeoJSON exports |
+| [city-attraction-research](skills/city-attraction-research/SKILL.md) | `/city-attraction-research` | Ranked attraction checklists, optional native pin maps, Google My Maps CSV and optional GeoJSON for compatible viewers |
 | [local-food-and-dining-research](skills/local-food-and-dining-research/SKILL.md) | `/local-food-and-dining-research` | Ranked foods and drinks, dish-specific venue matches, optional native venue maps, and Google My Maps venue CSV exports |
 | [city-itinerary-builder](skills/city-itinerary-builder/SKILL.md) | `/city-itinerary-builder` | Turn city attractions, foods, arrival arrangements and preferences into feasible daily itineraries, route data, timelines, printable guides and navigation checklists |
 | [travel-storytelling-guide](skills/travel-storytelling-guide/SKILL.md) | `/travel-storytelling-guide` | Sourced attraction and food stories for pre-trip reading and on-location commentary; shared evidence, explicit uncertainty and optional reusable scripts |
@@ -81,7 +81,7 @@ Invoke `project-docs` explicitly in Codex. Choose the operation that fits the wo
 
 ### Claude Code
 
-Invoke by slash command, passing your text as the argument:
+Invoke a skill by slash command. If an example refers to a menu, note or chapter, paste or attach that material with the request.
 
 ```
 /challenge-me  I want a quiz to measure onboarding. How should I design it?
@@ -92,8 +92,8 @@ Invoke by slash command, passing your text as the argument:
 /project-docs  Audit the setup guide against the build scripts and tests.
 /handoff  Prepare a decision record and a prompt for the next chat.
 /wrap-up  Review today's work across available sessions and tell me what remains open.
-/editor  Please polish this text for me.
-/editor  Correct this paragraph and explain the two most useful linguistic patterns.
+/editor  Please polish “The report are ready for review.”
+/editor  Correct the attached paragraph and explain the two most useful linguistic patterns.
 /vocabulary-mastery  record — complete English reference, then a separate complete Simplified Chinese reference, each with ten linguistic dimensions.
 /restaurant-menu-advisor  Here's the menu. What should I order if I want something filling under $25?
 /flashcard-generator  Turn this onboarding note into Anki-ready flashcards.
@@ -106,7 +106,7 @@ Invoke by slash command, passing your text as the argument:
 /eyeglasses-selection  Compare everyday frame styles and explain which choices need in-person fitting.
 ```
 
-Or just describe what you want in natural language — Claude auto-invokes the right skill based on context.
+You can also describe the task in natural language and let Claude choose a skill.
 
 #### Learning artifact examples
 

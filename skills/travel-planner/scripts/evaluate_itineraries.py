@@ -7,8 +7,7 @@ an agent or person. A point-score winner is withheld for unresolved hard gates o
 missing scored criteria.
 
 Usage:
-    python3 scripts/evaluate_itineraries.py --input examples/samarkand-input.json \
-        --output examples/samarkand-evaluation.json
+    python scripts/evaluate_itineraries.py --input examples/samarkand-input.json
 """
 
 from __future__ import annotations

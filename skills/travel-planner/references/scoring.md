@@ -53,4 +53,4 @@ Try fare +10–15%, ground transfer +30–60 minutes, flight delays +2h/+6h/+12h
 
 ## 6. CLI
 
-`scripts/evaluate_itineraries.py --input examples/samarkand-input.json --output output.json` produces auditable status, weighted score bounds and an optional winner only when every hard check passes and soft criteria have data. It does not browse the web, verify prices, or book.
+From the skill directory, run `python scripts/evaluate_itineraries.py --input examples/samarkand-input.json`. The [offline evaluator](../README.md#run-the-decision-evaluator-offline) reports check statuses and weighted score bounds. It names a winner only when every remaining candidate passes all hard checks and has scores for all positively weighted criteria. It does not browse the web, verify prices, or book.
