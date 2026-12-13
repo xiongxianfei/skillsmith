@@ -11,7 +11,10 @@ Skillsmith is a collection of AI skills for writing, learning, travel, productiv
 |-------|---------------|-------------|
 | [challenge-me](skills/challenge-me/SKILL.md) | `/challenge-me` | Test an assumption, pause for one question, then use your reply to refine the problem and answer it |
 | [start-of-work](skills/start-of-work/SKILL.md) | `/start-of-work` | Clarify goals and unknowns, compare approaches, and plan a concrete first action before starting work |
-| [task-writer](skills/task-writer/SKILL.md) | `/task-writer` | Write task briefs that explain why the work matters, what guides the approach, and how to verify the result |
+| [step-back](skills/step-back/SKILL.md) | `/step-back` | Reconsider a stalled approach and find a small test that distinguishes the alternatives |
+| [task-writer](skills/task-writer/SKILL.md) | `/task-writer` | Write a task brief or turn a discussion into a recommendation and a verifiable task for approval |
+| [handoff](skills/handoff/SKILL.md) | `/handoff` | Preserve decisions, reasons and open questions so another person or agent can pick up the discussion |
+| [wrap-up](skills/wrap-up/SKILL.md) | `/wrap-up` | Check project work across sessions, identify unfinished commitments and prepare for the next day |
 | [teach-me](skills/teach-me/SKILL.md) | `/teach-me` | Learn how to repeat a completed task, why the key step worked and how to check your result |
 | [blog-publisher](skills/blog-publisher/SKILL.md) | `/blog-publisher` | Evidence-grounded posts for existing Git-backed blogs, with explicit drafts, authorized publication, repository-aware validation and live verification |
 | [purchase-comparison](skills/purchase-comparison/SKILL.md) | `/purchase-comparison` | Personalized purchase frameworks with suggested importance weights and option suitability scores, adjustable preferences, optional evidence-based product comparison and conditional spreadsheets |
@@ -55,14 +58,28 @@ Use `challenge-me` before you settle on an approach. For example, if you want a 
 
 Use `teach-me` after a task to learn the method. With no arguments it uses the most recent substantive task in the conversation. You can also name a specific step. In Codex, try `$challenge-me` or `$teach-me`.
 
+### Choosing the next step
+
+Use these Codex prompts independently, depending on what you need.
+
+- **Get started.** `$start-of-work Help me choose a first step I can take today.`
+- **Rethink a stalled approach.** `$step-back We've tried twelve thresholds. What could rule out this approach?`
+- **Prepare work for approval.** `$task-writer Conclude our discussion.` The agent separates agreed decisions from its recommendation, shows the complete brief and waits. Request changes or reply `Approved. Proceed.` The agent then saves the brief, carries out the work and records the checks in the same file.
+- **Continue in another chat.** `$handoff Capture our decisions, reasons and open questions for a fresh chat.` The record includes a prompt for resuming there. Suggestions stay separate from authorized work.
+- **Finish the day.** `$wrap-up Check what we finished across sessions and where to resume tomorrow.` A review alone leaves files unchanged. Request cleanup explicitly if you want the agent to remove confirmed temporary files.
+
 ### Claude Code
 
 Invoke by slash command, passing your text as the argument:
 
 ```
 /challenge-me  I want a quiz to measure onboarding. How should I design it?
+/step-back  We keep improving recall at the expense of precision. Which assumption should we test?
 /teach-me  Show me how to check the totals in the spreadsheet we just finished.
 /task-writer  Write a task to plan three vegetarian dinners for two, each under 30 minutes, with one shopping list.
+/task-writer  Conclude our discussion.
+/handoff  Prepare a decision record and a prompt for the next chat.
+/wrap-up  Review today's work across available sessions and tell me what remains open.
 /editor  Please polish this text for me.
 /editor  Correct this paragraph and explain the two most useful linguistic patterns.
 /vocabulary-mastery  record — complete English reference, then a separate complete Simplified Chinese reference, each with ten linguistic dimensions.
