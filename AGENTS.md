@@ -34,13 +34,23 @@ Use [OpenAI skill guidance](https://learn.chatgpt.com/docs/build-skills) and [An
 
 ## Validation and delivery
 
+From the repository root, use Python 3.12 to match [CI](.github/workflows/validate.yml). Install PyYAML if needed with `python -m pip install pyyaml`, then run the [skill validator](tests/validate_skills.py).
+
 ```bash
 python tests/validate_skills.py
 ```
 
-CI runs this required-file and metadata check on pushes and PRs to `main`; errors block merging. Install PyYAML if needed (`python -m pip install pyyaml`). Run focused functional tests for affected scripts; check representative valid and invalid inputs when changing the validator, and check affected links.
+A successful run reports that all skills passed metadata checks. CI runs this check on pushes and PRs to `main`. Repository policy requires fixing errors before merging.
 
-Start new branches from latest `main`, using `feat/`, `fix/`, `docs/` or `improve/`. All changes go through a PR to `main`; squash merge and delete the branch after merging. Update the README catalog when adding, removing or renaming skills.
+When adding, removing or renaming a skill, update the [README catalog](README.md#skills). The [catalog test](tests/test_catalog.py) checks names, links and slash commands against the skill folders. Run it separately or as part of the `tests` suite.
+
+```bash
+python -m unittest discover -s tests -p 'test_catalog.py' -v
+```
+
+Run focused functional tests for affected scripts, check representative valid and invalid inputs when changing the validator, and check affected links.
+
+Start new branches from latest `main`, using `feat/`, `fix/`, `docs/` or `improve/`. All changes go through a PR to `main`. Squash merge and delete the branch after merging.
 
 Describe the problem, expected behavior, safety or compatibility changes, and actual validation results in the PR. Include reproduction and cause for bug fixes, and migration guidance for breaking changes. Commit, push, merge and release require applicable user authorization. Use the Bug Report and Skill Request issue templates as appropriate.
 

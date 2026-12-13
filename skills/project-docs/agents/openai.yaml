@@ -1,0 +1,6 @@
+interface:
+  display_name: "Project Docs"
+  short_description: "Initialize, audit or improve project docs and checks"
+  default_prompt: "Use $project-docs to audit this project for missing, outdated or duplicated guidance and gaps in verification."
+policy:
+  allow_implicit_invocation: false
